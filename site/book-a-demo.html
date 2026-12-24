@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html><head><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/js/react-18.3.1.production.min.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom-18.3.1.production.min.js", "packed-file:support.js": "assets/js/dc-runtime.js"};</script>
+<meta charset="utf-8">
+<title>Book a Demo — SentimentOS</title>
+<meta name="description" content="See SentimentOS on your own reviews, mentions and support tickets in a 30-minute walkthrough.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+html,body{overflow-x:clip}@media (max-width:480px){header > div{padding-left:20px !important;padding-right:20px !important;gap:16px !important}header a[href="book-a-demo.html"]{padding:8px 14px !important;font-size:13px !important}header a[href="index.html"] span{font-size:18px !important}}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:16px;color:#111925;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+a{color:#315CF8;text-decoration:none}
+a:hover{color:#2449d6}
+input::placeholder,textarea::placeholder{color:#8a92a3;font-size:16px}
+@keyframes ctaOrbit1{from{transform:rotate(0deg) translateX(30%) rotate(0deg)}to{transform:rotate(360deg) translateX(30%) rotate(-360deg)}}
+@keyframes ctaOrbit2{from{transform:rotate(0deg) translateY(35%) rotate(0deg)}to{transform:rotate(-360deg) translateY(35%) rotate(360deg)}}
+@media (max-width:900px){[data-side="info"]{display:none !important}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:row-reverse;background:#fff">
+
+  <aside data-side="info" style="position:relative;flex:1 1 50%;min-width:0;background:#0f1630;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center">
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <div style="position:absolute;left:10%;top:15%;width:60%;height:60%;border-radius:50%;background:radial-gradient(circle,rgba(49,92,248,.38),transparent 65%);filter:blur(40px);animation:ctaOrbit1 26s linear infinite"></div>
+      <div style="position:absolute;right:0;bottom:5%;width:55%;height:55%;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.28),transparent 65%);filter:blur(40px);animation:ctaOrbit2 30s linear infinite"></div>
+    </div>
+    <div style="position:relative;padding:0 48px;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:560px">
+      <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">See SentimentOS in action.</h2>
+      <p style="margin:16px 0 0;font-size:14px;line-height:1.55;color:#c3d0ff;max-width:440px;text-wrap:pretty">A 30-minute walkthrough on your own reviews, social mentions and support tickets — tailored to your team.</p>
+      <div style="margin-top:40px;display:flex;flex-direction:column;gap:16px;text-align:left">
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight:600">Unified feedback</strong> <span style="color:#c3d0ff">from 20+ channels in one feed</span></span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight:600">AI sentiment &amp; themes</strong> <span style="color:#c3d0ff">detected automatically, in every language</span></span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight:600">Real-time alerts</strong> <span style="color:#c3d0ff">when sentiment shifts or issues spike</span></span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 6 9 17l-5-5"></path></svg><span><strong style="font-weight:600">Urgency scoring</strong> <span style="color:#c3d0ff">so teams fix what hurts customers most</span></span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main style="flex:1 1 50%;min-width:0;display:flex;flex-direction:column;padding:32px 40px">
+    <div style="display:flex;justify-content:flex-end;font-size:14px;color:#5b6372;gap:6px">Already a customer? <a href="sign-in.html" style="font-weight:600">Sign in</a></div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0">
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <form sc-camel-on-submit="{{ submit }}" style="width:100%;max-width:400px;display:flex;flex-direction:column">
+        <a href="index.html" aria-label="SentimentOS home" style="align-self:center;position:relative;width:48px;height:48px;margin-bottom:40px">
+          <div style="position:absolute;left:7px;top:20px;width:34px;height:34px;transform:scaleY(.55) rotate(45deg);background:#1b2f8f;border-radius:6px"></div>
+          <div style="position:absolute;left:7px;top:11px;width:34px;height:34px;transform:scaleY(.55) rotate(45deg);background:#315CF8;border-radius:6px"></div>
+          <div style="position:absolute;left:7px;top:2px;width:34px;height:34px;transform:scaleY(.55) rotate(45deg);background:#8fb0ff;border-radius:6px"></div>
+        </a>
+        <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:500;text-align:center">Book a Demo</h1>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;font-size:14px;color:#5b6372">
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:20px;height:20px;border-radius:50%;background:#315CF8;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center">1</span>Fill out the form</span>
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:20px;height:20px;border-radius:50%;background:#e8eeff;color:#315CF8;font-size:12px;font-weight:600;display:grid;place-items:center">2</span>Pick a time</span>
+          <span style="display:flex;align-items:center;gap:8px"><span style="width:20px;height:20px;border-radius:50%;background:#e8eeff;color:#315CF8;font-size:12px;font-weight:600;display:grid;place-items:center">3</span>Attend demo</span>
+        </div>
+
+        <div style="margin-top:48px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+            <input required="" aria-label="First name" placeholder="First name" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 18px;font-family:Inter,sans-serif;font-size:16px;color:#111925;outline:none" style-focus="border-color:#315CF8;outline:1px solid #315CF8">
+            <input required="" aria-label="Last name" placeholder="Last name" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 18px;font-family:Inter,sans-serif;font-size:16px;color:#111925;outline:none" style-focus="border-color:#315CF8;outline:1px solid #315CF8">
+          </div>
+          <input type="email" required="" aria-label="Work email" placeholder="Enter your work email address" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 18px;font-family:Inter,sans-serif;font-size:16px;color:#111925;outline:none" style-focus="border-color:#315CF8;outline:1px solid #315CF8">
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+            <input required="" aria-label="Company" placeholder="Company name" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 18px;font-family:Inter,sans-serif;font-size:16px;color:#111925;outline:none" style-focus="border-color:#315CF8;outline:1px solid #315CF8">
+            <input type="tel" aria-label="Phone (optional)" placeholder="Phone (optional)" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 18px;font-family:Inter,sans-serif;font-size:16px;color:#111925;outline:none" style-focus="border-color:#315CF8;outline:1px solid #315CF8">
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+            <div style="position:relative"><sc-raw-select required="" aria-label="Company size" value="{{ size }}" sc-camel-on-change="{{ setSize }}" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 40px 0 18px;font-family:Inter,sans-serif;font-size:16px;color:{{ sizeColor }};appearance:none;outline:none;cursor:pointer" style-focus="border-color:#315CF8;outline:1px solid #315CF8"><option value="" disabled="">Company size</option><option>1–50</option><option>51–200</option><option>201–1,000</option><option>1,001–5,000</option><option>5,000+</option></sc-raw-select><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:16px;top:16px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg></div>
+            <div style="position:relative"><sc-raw-select required="" aria-label="Monthly feedback volume" value="{{ vol }}" sc-camel-on-change="{{ setVol }}" style="width:100%;height:48px;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:0 40px 0 18px;font-family:Inter,sans-serif;font-size:16px;color:{{ volColor }};appearance:none;outline:none;cursor:pointer" style-focus="border-color:#315CF8;outline:1px solid #315CF8"><option value="" disabled="">Monthly volume</option><option>Under 1,000</option><option>1,000–10,000</option><option>10,000–100,000</option><option>100,000+</option></sc-raw-select><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:16px;top:16px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg></div>
+          </div>
+          <textarea rows="3" aria-label="How can we help?" placeholder="How can we help? (optional)" style="width:100%;border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:13px 18px;font-family:Inter,sans-serif;font-size:16px;line-height:1.4;color:#111925;outline:none;resize:vertical" style-focus="border-color:#315CF8;outline:1px solid #315CF8"></textarea>
+        </div>
+
+        <button type="submit" style="margin-top:16px;height:44px;border:0;border-radius:999px;background:#315CF8;color:#fff;font-family:Inter,sans-serif;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#2449d6">Book your demo <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+
+        <p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#5b6372;text-align:center;text-wrap:pretty">By submitting, you agree to SentimentOS’s <a href="terms.html" style="color:#315CF8;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(49,92,248,.35)" style-hover="color:#2449d6;text-decoration-color:#2449d6">Terms of Service</a> and <a href="privacy.html" style="color:#315CF8;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(49,92,248,.35)" style-hover="color:#2449d6;text-decoration-color:#2449d6">Privacy Policy</a>.</p>
+      </form>
+      </sc-if>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;text-align:center">
+        <div style="width:56px;height:56px;border-radius:50%;background:#e8eeff;display:grid;place-items:center"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="#315CF8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></div>
+        <sc-if value="{{ notBooked }}" hint-placeholder-val="{{ true }}">
+        <h1 style="margin:40px 0 0;font-family:Manrope,sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:500;text-wrap:balance">Thanks — you’re almost there.</h1>
+        <p style="margin:16px 0 0;font-size:16px;line-height:1.5;color:#5b6372;text-wrap:pretty">Pick a time that works for you. We’ll send a calendar invite and prep a demo around your data.</p>
+        <div role="group" aria-label="Choose a day" style="margin-top:40px;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+          <button type="button" sc-camel-on-click="{{ d.pick }}" aria-pressed="{{ d.on }}" style="height:64px;border-radius:12px;border:1px solid {{ d.border }};background:{{ d.bg }};color:{{ d.fg }};font-family:Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .15s ease,border-color .15s ease"><span style="font-size:12px;font-weight:500;opacity:.75">{{ d.dow }}</span><span style="font-size:16px;font-weight:600">{{ d.date }}</span></button>
+          </sc-for>
+        </div>
+        <p style="margin:24px 0 0;align-self:flex-start;font-size:14px;font-weight:500;color:#111925">Available times <span style="color:#8a92a3;font-weight:400">· {{ tz }}</span></p>
+        <div role="group" aria-label="Choose a time" style="margin-top:12px;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ slots }}" as="t" hint-placeholder-count="6">
+          <button type="button" sc-camel-on-click="{{ t.pick }}" aria-pressed="{{ t.on }}" style="height:40px;border-radius:10px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <button type="button" sc-camel-on-click="{{ confirm }}" disabled="{{ noSlot }}" style="margin-top:32px;width:100%;height:44px;border:0;border-radius:12px;background:{{ confirmBg }};color:#fff;font-family:Inter,sans-serif;font-size:16px;font-weight:500;cursor:{{ confirmCursor }};display:flex;align-items:center;justify-content:center;gap:10px">{{ confirmLabel }} <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+        </sc-if>
+        <sc-if value="{{ booked }}" hint-placeholder-val="{{ false }}">
+        <h1 style="margin:40px 0 0;font-family:Manrope,sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:500;text-wrap:balance">You’re booked.</h1>
+        <p style="margin:16px 0 0;font-size:16px;line-height:1.5;color:#5b6372;text-wrap:pretty">{{ bookedText }}</p>
+        <a href="{{ icsHref }}" download="sentimentos-demo.ics" style="margin-top:48px;width:100%;height:44px;border-radius:999px;background:#315CF8;color:#fff;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:10px" style-hover="background:#2449d6;color:#fff">Add to calendar <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"></path></svg></a>
+        <button type="button" sc-camel-on-click="{{ reschedule }}" style="margin-top:16px;border:0;background:none;font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:#315CF8;cursor:pointer">Pick a different time</button>
+        </sc-if>
+        <a href="index.html" style="margin-top:24px;font-size:14px;font-weight:500">Back to home</a>
+      </div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+const TIMES = ['9:00 AM','10:30 AM','12:00 PM','1:30 PM','3:00 PM','4:30 PM'];
+function nextWorkdays(n) {
+  const out = [], d = new Date(); d.setHours(0, 0, 0, 0);
+  while (out.length < n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) out.push(new Date(d)); }
+  return out;
+}
+function at(day, label) {
+  const [hm, ap] = label.split(' '); let [h, m] = hm.split(':').map(Number);
+  if (ap === 'PM' && h !== 12) h += 12; const d = new Date(day); d.setHours(h, m, 0, 0); return d;
+}
+const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+class Component extends DCLogic {
+  state = { sent: false, size: '', vol: '', day: 0, slot: -1, booked: false };
+  days = nextWorkdays(5);
+  renderVals() {
+    const { sent, size, vol, day, slot, booked } = this.state;
+    const chosen = slot >= 0 ? at(this.days[day], TIMES[slot]) : null;
+    const when = chosen && chosen.toLocaleString(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    const ics = chosen && ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SentimentOS//Demo//EN','BEGIN:VEVENT',
+      'UID:' + Date.now() + '@sentimentos.io','DTSTAMP:' + stamp(new Date()),'DTSTART:' + stamp(chosen),
+      'DTEND:' + stamp(new Date(chosen.getTime() + 30 * 60000)),'SUMMARY:SentimentOS demo',
+      'DESCRIPTION:30-minute walkthrough of SentimentOS tailored to your data.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const chip = on => ({ on: String(on), bg: on ? '#315CF8' : '#f4f6fa', fg: on ? '#fff' : '#111925', border: on ? '#315CF8' : 'transparent' });
+    return {
+      sent, notSent: !sent, size, vol,
+      sizeColor: size ? '#111925' : '#8a92a3',
+      volColor: vol ? '#111925' : '#8a92a3',
+      setSize: e => this.setState({ size: e.target.value }),
+      setVol: e => this.setState({ vol: e.target.value }),
+      submit: e => { e.preventDefault(); this.setState({ sent: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '),
+      days: this.days.map((d, k) => ({ ...chip(k === day), dow: d.toLocaleDateString(undefined, { weekday: 'short' }),
+        date: d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }), pick: () => this.setState({ day: k, slot: -1 }) })),
+      slots: TIMES.map((label, k) => ({ ...chip(k === slot), label, pick: () => this.setState({ slot: k }) })),
+      noSlot: slot < 0,
+      confirmBg: slot < 0 ? '#a9b8f5' : '#315CF8',
+      confirmCursor: slot < 0 ? 'not-allowed' : 'pointer',
+      confirmLabel: slot < 0 ? 'Pick a time slot' : 'Confirm ' + TIMES[slot],
+      confirm: () => { if (slot >= 0) this.setState({ booked: true }); },
+      booked, notBooked: !booked,
+      bookedText: when ? `Your demo is set for ${when}. A calendar invite is on its way — we’ll tailor the walkthrough to your feedback channels.` : '',
+      icsHref: ics ? 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics) : '#',
+      reschedule: () => this.setState({ booked: false, slot: -1 })
+    };
+  }
+}
+</script>
+
+
+</body></html>

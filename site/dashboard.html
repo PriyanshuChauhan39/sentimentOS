@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html><head><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/js/react-18.3.1.production.min.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom-18.3.1.production.min.js", "packed-file:support.js": "assets/js/dc-runtime.js"};</script>
+<meta charset="utf-8">
+<title>Dashboard — SentimentOS</title>
+<meta name="description" content="SentimentOS dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:14px;color:#111925;background:#f7f8fb;-webkit-font-smoothing:antialiased}
+a{color:#315CF8;text-decoration:none}
+a:hover{color:#2449d6}
+input::placeholder{color:#8a92a3;font-size:13px}
+select{appearance:none;-webkit-appearance:none}
+
+[data-theme="dark"]{background:#0b1020 !important;color:#e8ecf6;color-scheme:dark}
+[data-theme="dark"] [style*="background: rgb(247, 248, 251)"]{background:#0b1020 !important}
+[data-theme="dark"] [style*="background: rgba(247, 248, 251, 0.85)"]{background:rgba(11,16,32,.85) !important}
+[data-theme="dark"] [style*="background: rgb(255, 255, 255)"]{background:#131a2e !important}
+[data-theme="dark"] [style*="background: rgb(244, 246, 250)"]{background:#1b2340 !important}
+[data-theme="dark"] [style*="background: rgb(238, 240, 244)"]{background:#1b2340 !important}
+[data-theme="dark"] [style*="background: rgb(238, 242, 255)"]{background:#1d2a5c !important}
+[data-theme="dark"] [style*="background: rgb(232, 238, 255)"]{background:#1d2a5c !important}
+[data-theme="dark"] [style*="background: rgb(241, 243, 247)"]{background:#1b2340 !important}
+[data-theme="dark"] [style*="background: rgb(231, 247, 238)"]{background:#123022 !important}
+[data-theme="dark"] [style*="background: rgb(253, 236, 236)"]{background:#3a1618 !important}
+[data-theme="dark"] [style*="background: rgb(255, 244, 224)"]{background:#3a2a10 !important}
+[data-theme="dark"] [style*="background: rgb(214, 219, 230)"]{background:#2a3352 !important}
+[data-theme="dark"] [style*="color: rgb(17, 25, 37)"]{color:#e8ecf6 !important}
+[data-theme="dark"] [style*="color: rgb(91, 99, 114)"]{color:#9aa3b8 !important}
+[data-theme="dark"] [style*="color: rgb(138, 146, 163)"]{color:#7c859b !important}
+[data-theme="dark"] [style*="color: rgb(36, 73, 214)"]{color:#8fb0ff !important}
+[data-theme="dark"] [style*="solid rgb(238, 240, 244)"],[data-theme="dark"] [style*="dashed rgb(238, 240, 244)"]{border-color:#232b45 !important}
+[data-theme="dark"] [style*="solid rgb(230, 234, 242)"],[data-theme="dark"] [style*="dashed rgb(230, 234, 242)"]{border-color:#2a3352 !important}
+[data-theme="dark"] [style*="solid rgb(244, 246, 250)"],[data-theme="dark"] [style*="dashed rgb(244, 246, 250)"]{border-color:#1e2640 !important}
+[data-theme="dark"] [style*="solid rgb(196, 202, 214)"],[data-theme="dark"] [style*="dashed rgb(196, 202, 214)"]{border-color:#3a4466 !important}
+[data-theme="dark"] [style*="solid rgb(195, 208, 255)"],[data-theme="dark"] [style*="dashed rgb(195, 208, 255)"]{border-color:#3550b8 !important}
+[data-theme="dark"] circle[stroke="#f4f6fa"]{stroke:#1b2340}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#6b7590}
+[data-theme="dark"] option{background:#131a2e;color:#e8ecf6}
+@keyframes shimmer{0%{opacity:.45}50%{opacity:1}100%{opacity:.45}}
+@media (max-width:960px){[data-side="nav"]{display:none !important}}
+</style>
+</helmet>
+<div data-theme="{{ theme }}" style="min-height:100vh;display:flex;background:#f7f8fb;transition:background .2s">
+
+  <aside data-side="nav" style="position:sticky;top:0;height:100vh;width:248px;flex-shrink:0;background:#fff;border-right:1px solid #eef0f4;display:flex;flex-direction:column">
+    <div style="padding:22px 20px 18px">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:10px;color:#111925">
+        <div style="position:relative;width:30px;height:30px">
+          <div style="position:absolute;left:4px;top:12px;width:21px;height:21px;transform:scaleY(.55) rotate(45deg);background:#1b2f8f;border-radius:4px"></div>
+          <div style="position:absolute;left:4px;top:7px;width:21px;height:21px;transform:scaleY(.55) rotate(45deg);background:#315CF8;border-radius:4px"></div>
+          <div style="position:absolute;left:4px;top:2px;width:21px;height:21px;transform:scaleY(.55) rotate(45deg);background:#8fb0ff;border-radius:4px"></div>
+        </div>
+        <span style="font-weight:700;font-size:18px;letter-spacing:-.02em">Sentiment<span style="color:#315CF8">OS</span></span>
+      </a>
+    </div>
+    <div style="padding:0 14px 14px">
+      
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 14px 16px;display:flex;flex-direction:column;gap:18px">
+      <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="4">
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <div style="padding:0 10px 6px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#8a92a3;text-transform:uppercase">{{ g.title }}</div>
+          <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="4">
+            <a href="#" sc-camel-on-click="{{ n.go }}" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:{{ n.fw }};color:{{ n.color }};background:{{ n.bg }}" style-hover="background:#f4f6fa;color:#111925">
+              <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+              <span style="flex:1">{{ n.label }}</span>
+              <sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e8eeff;color:#315CF8;font-size:11px;font-weight:600;display:grid;place-items:center">{{ n.badge }}</span></sc-if>
+            </a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </nav>
+    <div style="padding:12px 14px 18px;border-top:1px solid #eef0f4;display:flex;flex-direction:column;gap:2px">
+      <sc-for list="{{ bottomNav }}" as="n" hint-placeholder-count="2">
+        <a href="#" sc-camel-on-click="{{ n.go }}" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:{{ n.fw }};color:{{ n.color }};background:{{ n.bg }}" style-hover="background:#f4f6fa;color:#111925">
+          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.d }}"></path></svg>
+          <span>{{ n.label }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </aside>
+
+  <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <header style="position:sticky;top:0;z-index:5;height:60px;background:rgba(247,248,251,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #eef0f4;display:flex;align-items:center;gap:16px;padding:0 clamp(16px,3vw,32px)">
+      <label style="position:relative;display:flex;align-items:center;width:min(380px,100%)">
+        <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8a92a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:12px"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 1 0 0-16M21 21l-4.3-4.3"></path></svg>
+        <input value="{{ q }}" sc-camel-on-change="{{ setQ }}" placeholder="Search feedback, e.g. shipping, refund" style="width:100%;height:36px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;padding:0 12px 0 36px;font-family:Inter,sans-serif;font-size:13px;color:#111925;outline:none" style-focus="border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)">
+      </label>
+      <div style="flex:1"></div>
+      
+      <button type="button" aria-label="Notifications" style="position:relative;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#111925;display:grid;place-items:center;cursor:pointer" style-hover="background:#f4f6fa"><svg width="17" height="17" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span style="position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#e5484d;border:1.5px solid #fff"></span></button>
+      <div style="position:relative">
+        <button type="button" sc-camel-on-click="{{ toggleProfile }}" aria-label="Account menu" style="width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#315CF8;color:#fff;display:grid;place-items:center;font-family:Inter,sans-serif;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:#2449d6">TA</button>
+        <sc-if value="{{ profileOpen }}" hint-placeholder-val="{{ false }}">
+          <div sc-camel-on-click="{{ closeProfile }}" style="position:fixed;inset:0;z-index:30"></div>
+          <div style="position:absolute;top:calc(100% + 8px);right:0;z-index:31;width:240px;background:#fff;border:1px solid #eef0f4;border-radius:14px;padding:6px;display:flex;flex-direction:column">
+            <div style="padding:10px 10px 12px;border-bottom:1px solid #f4f6fa;margin-bottom:4px;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600;color:#111925">Test Account</span><span style="font-size:12px;color:#5b6372">test@sentimentos.io</span></div>
+            <sc-for list="{{ profileItems }}" as="p" hint-placeholder-count="4">
+              <a href="#" sc-camel-on-click="{{ p.go }}" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:500;color:#111925" style-hover="background:#f4f6fa;color:#111925"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.d }}"></path></svg>{{ p.label }}</a>
+            </sc-for>
+            <div style="height:1px;background:#f4f6fa;margin:4px 0"></div>
+            <a href="sign-in.html" style="display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:8px;font-size:13px;font-weight:500;color:#d23c41" style-hover="background:#fdecec;color:#d23c41"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg>Sign out</a>
+          </div>
+        </sc-if>
+      </div>
+    </header>
+
+    <sc-if value="{{ isDash }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div>
+          <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Dashboard</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#5b6372">{{ rangeLabel }} · compared with previous period</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <div style="display:flex;gap:2px;padding:3px;background:#eef0f4;border-radius:10px">
+            <sc-for list="{{ ranges }}" as="r" hint-placeholder-count="4">
+              <button type="button" sc-camel-on-click="{{ r.go }}" style="height:30px;padding:0 12px;border:0;border-radius:8px;background:{{ r.bg }};color:{{ r.color }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer">{{ r.label }}</button>
+            </sc-for>
+          </div>
+          <button type="button" sc-camel-on-click="{{ genAI }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:#315CF8;color:#fff;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#2449d6"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg>Generate AI summary</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="5">
+          <label style="position:relative;display:flex;align-items:center">
+            <sc-raw-select value="{{ f.value }}" sc-camel-on-change="{{ f.set }}" style="height:34px;padding:0 32px 0 12px;border:1px solid {{ f.border }};border-radius:10px;background:{{ f.bg }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:{{ f.color }};cursor:pointer;outline:none">
+              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+            </sc-raw-select>
+            <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+          </label>
+        </sc-for>
+        <sc-if value="{{ anyFilter }}" hint-placeholder-val="{{ false }}">
+          <button type="button" sc-camel-on-click="{{ resetFilters }}" style="height:34px;padding:0 10px;border:0;background:none;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#315CF8;cursor:pointer">Clear filters</button>
+        </sc-if>
+        <div style="flex:1"></div>
+        <span style="font-size:13px;color:#5b6372">{{ matchLabel }}</span>
+      </div>
+
+      <sc-if value="{{ aiOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#0f1630;color:#fff;border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start">
+          <span style="width:34px;height:34px;flex-shrink:0;border-radius:10px;background:rgba(143,176,255,.16);display:grid;place-items:center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8fb0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path></svg></span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:600">AI summary · {{ rangeShort }}</div>
+            <sc-if value="{{ aiLoading }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;animation:shimmer 1.2s ease infinite"><div style="height:8px;width:92%;border-radius:4px;background:rgba(255,255,255,.14)"></div><div style="height:8px;width:78%;border-radius:4px;background:rgba(255,255,255,.14)"></div><div style="height:8px;width:60%;border-radius:4px;background:rgba(255,255,255,.14)"></div></div>
+            </sc-if>
+            <sc-if value="{{ aiReady }}" hint-placeholder-val="{{ false }}">
+              <ul style="margin:10px 0 0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.55;color:#dbe3ff">
+                <sc-for list="{{ aiPoints }}" as="p" hint-placeholder-count="3"><li>{{ p }}</li></sc-for>
+              </ul>
+            </sc-if>
+          </div>
+          <button type="button" sc-camel-on-click="{{ closeAI }}" aria-label="Close" style="width:30px;height:30px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer" style-hover="background:rgba(255,255,255,.08)"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#c3d0ff" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+        </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+          <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#5b6372"><span style="width:8px;height:8px;border-radius:50%;background:{{ k.dot }}"></span>{{ k.label }}</span>
+              <span style="font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;color:{{ k.dColor }};background:{{ k.dBg }}">{{ k.delta }}</span>
+            </div>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+              <div>
+                <div style="font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1">{{ k.value }}</div>
+                <div style="margin-top:6px;font-size:12px;color:#5b6372">{{ k.sub }}</div>
+              </div>
+              <svg width="96" height="34" sc-camel-view-box="0 0 96 34" sc-camel-preserve-aspect-ratio="none"><path d="{{ k.spark }}" fill="none" stroke="{{ k.dot }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 520px;min-width:0;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <div><div style="font-size:15px;font-weight:600">Sentiment trend</div><div style="margin-top:4px;font-size:12px;color:#5b6372">{{ bucketLabel }}</div></div>
+            <div style="display:flex;gap:16px;font-size:12px;color:#5b6372">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:3px;border-radius:2px;background:#2fbf71"></span>Positive</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:3px;border-radius:2px;background:#a7b4d6"></span>Neutral</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:3px;border-radius:2px;background:#e5484d"></span>Negative</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px">
+            <div style="width:36px;height:240px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#8a92a3;text-align:right">
+              <sc-for list="{{ yTicks }}" as="t" hint-placeholder-count="5"><span style="line-height:0">{{ t }}</span></sc-for>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div sc-camel-on-mouse-move="{{ onChartMove }}" sc-camel-on-mouse-leave="{{ onChartLeave }}" style="position:relative;height:240px">
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+                  <div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px solid #e6eaf2"></div>
+                </div>
+                <svg width="100%" height="240" sc-camel-view-box="0 0 640 240" sc-camel-preserve-aspect-ratio="none" style="position:absolute;inset:0;overflow:visible">
+                  <path d="{{ posArea }}" fill="rgba(47,191,113,.08)"></path>
+                  <path d="{{ neuPath }}" fill="none" stroke="#a7b4d6" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+                  <path d="{{ negPath }}" fill="none" stroke="#e5484d" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+                  <path d="{{ posPath }}" fill="none" stroke="#2fbf71" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path>
+                </svg>
+                <sc-if value="{{ hover }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;top:0;bottom:0;left:{{ hover.left }};width:1px;background:#c4cad6;pointer-events:none"></div>
+                  <div style="position:absolute;top:8px;left:{{ hover.left }};transform:{{ hover.shift }};min-width:150px;background:#0f1630;color:#fff;border-radius:10px;padding:10px 12px;font-size:12px;pointer-events:none;display:flex;flex-direction:column;gap:5px">
+                    <div style="font-weight:600;color:#c3d0ff">{{ hover.date }}</div>
+                    <div style="display:flex;justify-content:space-between;gap:16px"><span>Positive</span><span style="font-weight:600">{{ hover.pos }}</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:16px"><span>Neutral</span><span style="font-weight:600">{{ hover.neu }}</span></div>
+                    <div style="display:flex;justify-content:space-between;gap:16px"><span>Negative</span><span style="font-weight:600">{{ hover.neg }}</span></div>
+                  </div>
+                </sc-if>
+              </div>
+              <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:11px;color:#8a92a3">
+                <sc-for list="{{ xTicks }}" as="t" hint-placeholder-count="6"><span>{{ t }}</span></sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column">
+          <div style="font-size:15px;font-weight:600">Sentiment mix</div>
+          <div style="margin-top:4px;font-size:12px;color:#5b6372">Share of all feedback</div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:20px 0">
+            <div style="position:relative;width:180px;height:180px">
+              <svg width="180" height="180" sc-camel-view-box="0 0 140 140" style="transform:rotate(-90deg)">
+                <circle cx="70" cy="70" r="56" fill="none" stroke="#f4f6fa" stroke-width="14"></circle>
+                <sc-for list="{{ donut }}" as="s" hint-placeholder-count="3">
+                  <circle cx="70" cy="70" r="56" fill="none" stroke="{{ s.color }}" stroke-width="14" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.offset }}"></circle>
+                </sc-for>
+              </svg>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                <div style="font-family:Manrope,sans-serif;font-size:30px;font-weight:600;letter-spacing:-.02em">{{ avgScore }}</div>
+                <div style="font-size:12px;color:#5b6372">Avg score</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ donut }}" as="s" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px"><span style="width:8px;height:8px;border-radius:50%;background:{{ s.color }}"></span><span style="flex:1;color:#5b6372">{{ s.label }}</span><span style="font-weight:600">{{ s.pct }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 420px;min-width:0;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:15px;font-weight:600">Top topics</div><a href="#" style="font-size:13px;font-weight:500">View all</a></div>
+          <div style="margin-top:18px;display:flex;flex-direction:column;gap:16px">
+            <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">{{ t.name }}</span><span style="color:#5b6372">{{ t.count }} mentions</span></div>
+                <div style="height:8px;border-radius:999px;background:#f4f6fa;overflow:hidden">
+                  <div style="height:100%;width:{{ t.w }};display:flex;gap:2px">
+                    <div style="height:100%;flex:{{ t.p }};background:#2fbf71;border-radius:999px 0 0 999px"></div>
+                    <div style="height:100%;flex:{{ t.u }};background:#a7b4d6"></div>
+                    <div style="height:100%;flex:{{ t.n }};background:#e5484d;border-radius:0 999px 999px 0"></div>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex:1 1 420px;min-width:0;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:15px;font-weight:600">By channel</div><a href="#" style="font-size:13px;font-weight:500">Manage sources</a></div>
+          <div style="margin-top:10px;display:flex;flex-direction:column">
+            <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 64px 56px;gap:12px;padding:8px 0;font-size:12px;color:#8a92a3;border-bottom:1px solid #eef0f4"><span>Channel</span><span>Share</span><span style="text-align:right">Volume</span><span style="text-align:right">Score</span></div>
+            <sc-for list="{{ channels }}" as="c" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.6fr) 64px 56px;gap:12px;align-items:center;padding:11px 0;font-size:13px;border-bottom:1px solid #f4f6fa">
+                <span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:26px;height:26px;flex-shrink:0;border-radius:8px;background:#e8eeff;color:#315CF8;display:grid;place-items:center;font-size:10px;font-weight:700">{{ c.abbr }}</span><span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ c.name }}</span></span>
+                <span style="height:6px;border-radius:999px;background:#f4f6fa;overflow:hidden"><span style="display:block;height:100%;width:{{ c.w }};background:#315CF8;border-radius:999px"></span></span>
+                <span style="text-align:right;color:#5b6372">{{ c.count }}</span>
+                <span style="text-align:right;font-weight:600;color:{{ c.sColor }}">{{ c.score }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ showRecent }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:15px;font-weight:600">Recent feedback</div><a href="#" style="font-size:13px;font-weight:500">Open inbox</a></div>
+          <div style="margin-top:8px;display:flex;flex-direction:column">
+            <sc-for list="{{ recent }}" as="f" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #f4f6fa;flex-wrap:wrap">
+                <span style="width:32px;height:32px;flex-shrink:0;border-radius:10px;background:#f4f6fa;color:#111925;display:grid;place-items:center;font-size:10px;font-weight:700">{{ f.abbr }}</span>
+                <div style="flex:1 1 300px;min-width:0">
+                  <div style="font-size:14px;color:#111925;text-wrap:pretty">{{ f.text }}</div>
+                  <div style="margin-top:4px;font-size:12px;color:#8a92a3">{{ f.source }} · {{ f.topic }} · {{ f.time }}</div>
+                </div>
+                <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:{{ f.sColor }};background:{{ f.sBg }}">{{ f.sLabel }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noRecent }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:32px 0;text-align:center;font-size:14px;color:#5b6372">No feedback matches “{{ q }}”.</div>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAnalytics }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div>
+          <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Analytics</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#5b6372">Unified sentiment across every source · {{ aRangeLabel }}</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+          <div style="display:flex;gap:2px;padding:3px;background:#eef0f4;border-radius:10px">
+            <sc-for list="{{ aRanges }}" as="r" hint-placeholder-count="3">
+              <button type="button" sc-camel-on-click="{{ r.go }}" style="height:30px;padding:0 12px;border:0;border-radius:8px;background:{{ r.bg }};color:{{ r.color }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer">{{ r.label }}</button>
+            </sc-for>
+          </div>
+          <button type="button" style="height:36px;padding:0 14px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#111925;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#f4f6fa"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Export CSV</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+        <sc-for list="{{ aFilters }}" as="f" hint-placeholder-count="3">
+          <label style="position:relative;display:flex;align-items:center">
+            <sc-raw-select value="{{ f.value }}" sc-camel-on-change="{{ f.set }}" style="height:34px;padding:0 32px 0 12px;border:1px solid {{ f.border }};border-radius:10px;background:{{ f.bg }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:{{ f.color }};cursor:pointer;outline:none">
+              <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+            </sc-raw-select>
+            <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+          </label>
+        </sc-for>
+        <sc-if value="{{ aAnyFilter }}" hint-placeholder-val="{{ false }}">
+          <button type="button" sc-camel-on-click="{{ aReset }}" style="height:34px;padding:0 10px;border:0;background:none;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#315CF8;cursor:pointer">Clear filters</button>
+        </sc-if>
+        <div style="flex:1"></div>
+        <span style="font-size:13px;color:#5b6372">{{ aMatch }}</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px">
+        <sc-for list="{{ aKpis }}" as="k" hint-placeholder-count="5">
+          <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+            <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#5b6372"><span style="width:8px;height:8px;border-radius:50%;background:{{ k.dot }}"></span>{{ k.label }}</span>
+            <div style="font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1">{{ k.value }}</div>
+            <div style="font-size:12px;color:#5b6372">{{ k.sub }}</div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:2 1 520px;min-width:0;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+            <div><div style="font-size:15px;font-weight:600">Sentiment trend</div><div style="margin-top:4px;font-size:12px;color:#5b6372">{{ aBucketLabel }}</div></div>
+            <div style="display:flex;gap:16px;font-size:12px;color:#5b6372">
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#2fbf71"></span>Positive</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#a7b4d6"></span>Neutral</span>
+              <span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:#e5484d"></span>Negative</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;display:flex;gap:10px">
+            <div style="width:36px;height:220px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#8a92a3;text-align:right">
+              <sc-for list="{{ aYTicks }}" as="t" hint-placeholder-count="5"><span style="line-height:0">{{ t }}</span></sc-for>
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="position:relative;height:220px">
+                <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none">
+                  <div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px dashed #eef0f4"></div><div style="border-top:1px solid #e6eaf2"></div>
+                </div>
+                <div style="position:absolute;inset:0;display:flex;align-items:flex-end;gap:{{ aBarGap }}">
+                  <sc-for list="{{ aBars }}" as="b" hint-placeholder-count="30">
+                    <div title="{{ b.tip }}" style="flex:1;min-width:0;height:{{ b.h }};display:flex;flex-direction:column;gap:1px;border-radius:4px 4px 0 0;overflow:hidden;cursor:default" style-hover="opacity:.8">
+                      <div style="flex:{{ b.pos }};background:#2fbf71"></div>
+                      <div style="flex:{{ b.neu }};background:#a7b4d6"></div>
+                      <div style="flex:{{ b.neg }};background:#e5484d"></div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:11px;color:#8a92a3">
+                <sc-for list="{{ aXTicks }}" as="t" hint-placeholder-count="6"><span>{{ t }}</span></sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex:1 1 280px;min-width:0;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column">
+          <div style="font-size:15px;font-weight:600">Polarity mix</div>
+          <div style="margin-top:4px;font-size:12px;color:#5b6372">Share of mentions by polarity</div>
+          <div style="margin-top:28px;height:12px;border-radius:999px;background:#f4f6fa;overflow:hidden;display:flex;gap:2px">
+            <sc-for list="{{ aMix }}" as="m" hint-placeholder-count="3"><div style="flex:{{ m.flex }};background:{{ m.color }}"></div></sc-for>
+          </div>
+          <div style="margin-top:24px;display:flex;flex-direction:column">
+            <sc-for list="{{ aMix }}" as="m" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #f4f6fa;font-size:13px">
+                <span style="width:8px;height:8px;border-radius:50%;background:{{ m.color }}"></span>
+                <span style="flex:1;color:#5b6372">{{ m.label }}</span>
+                <span style="color:#5b6372">{{ m.count }}</span>
+                <span style="width:52px;text-align:right;font-weight:600">{{ m.pct }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:auto;padding-top:20px;display:flex;align-items:baseline;justify-content:space-between">
+            <span style="font-size:13px;color:#5b6372">Net sentiment</span>
+            <span style="font-family:Manrope,sans-serif;font-size:24px;font-weight:600">{{ aNet }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+        <div style="font-size:15px;font-weight:600">Top emotions</div>
+        <div style="margin-top:4px;font-size:12px;color:#5b6372">Detected across all mentions in range</div>
+        <div style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 40px">
+          <sc-for list="{{ aEmotions }}" as="e" hint-placeholder-count="6">
+            <div style="display:grid;grid-template-columns:110px minmax(0,1fr) 48px;align-items:center;gap:12px;font-size:13px">
+              <span style="font-weight:500">{{ e.name }}</span>
+              <span style="height:8px;border-radius:999px;background:#f4f6fa;overflow:hidden"><span style="display:block;height:100%;width:{{ e.w }};background:{{ e.color }};border-radius:999px"></span></span>
+              <span style="text-align:right;color:#5b6372">{{ e.pct }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+        <div style="display:flex;align-items:center;gap:10px"><div style="font-size:15px;font-weight:600">Mentions</div><span style="height:22px;padding:0 8px;border-radius:999px;background:#e8eeff;color:#315CF8;font-size:12px;font-weight:600;display:grid;place-items:center">{{ aMentionCount }}</span></div>
+        <div style="margin-top:10px;overflow-x:auto">
+          <div style="min-width:760px">
+            <div style="display:grid;grid-template-columns:minmax(0,3fr) 110px 120px 140px 90px;gap:16px;padding:10px 0;font-size:12px;color:#8a92a3;border-bottom:1px solid #eef0f4"><span>Text</span><span>Polarity</span><span>Source</span><span>Author</span><span style="text-align:right">When</span></div>
+            <sc-for list="{{ aMentions }}" as="m" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:minmax(0,3fr) 110px 120px 140px 90px;gap:16px;align-items:center;padding:14px 0;font-size:13px;border-bottom:1px solid #f4f6fa">
+                <span style="color:#111925;text-wrap:pretty">{{ m.text }}</span>
+                <span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:{{ m.sColor }};background:{{ m.sBg }}">{{ m.sLabel }}</span></span>
+                <span style="color:#5b6372">{{ m.source }}</span>
+                <span style="color:#5b6372;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.author }}</span>
+                <span style="text-align:right;color:#8a92a3">{{ m.when }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ aNoMentions }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:32px 0;text-align:center;font-size:14px;color:#5b6372">No mentions match these filters.</div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:960px;width:100%;margin:0 auto">
+      <div>
+        <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Import data</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:#5b6372">Upload a CSV or Excel file to run sentiment analysis across your mentions.</p>
+        <p style="margin:4px 0 0;font-size:13px;color:#8a92a3;display:flex;flex-wrap:wrap;gap:4px">You'll need a file with a header row and one column of review text. <a href="#" style="font-weight:500">Step-by-step guide ↗</a></p>
+      </div>
+
+      <div sc-camel-on-click="{{ pickFile }}" sc-camel-on-drag-over="{{ dzOver }}" sc-camel-on-drag-leave="{{ dzLeave }}" sc-camel-on-drop="{{ dzDrop }}" style="cursor:pointer;border:1.5px dashed {{ dzBorder }};background:{{ dzBg }};border-radius:16px;padding:52px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;transition:background .2s,border-color .2s" style-hover="border-color:#8fb0ff;background:#f7f9ff">
+        <span style="width:52px;height:52px;border-radius:14px;background:#315CF8;display:grid;place-items:center;margin-bottom:12px"><svg width="24" height="24" sc-camel-view-box="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2M12 12v9M8 16l4-4 4 4"></path></svg></span>
+        <div style="font-size:15px;font-weight:600">Drop your file here, or click to browse</div>
+        <div style="font-size:13px;color:#5b6372">CSV (up to 200 MB) or Excel .xlsx (up to 100 MB)</div>
+        <input ref="{{ fileRef }}" type="file" accept=".csv,.xlsx" sc-camel-on-change="{{ fileChosen }}" style="display:none">
+      </div>
+
+      <sc-if value="{{ uploading }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">{{ upName }}</span><span style="color:#5b6372">{{ upLabel }}</span></div>
+          <div style="height:6px;border-radius:999px;background:#f4f6fa;overflow:hidden"><div style="height:100%;width:{{ upPct }};background:#315CF8;border-radius:999px;transition:width .2s"></div></div>
+        </div>
+      </sc-if>
+
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px">
+        <div style="font-size:15px;font-weight:600">Import history</div>
+        <div style="margin-top:10px;overflow-x:auto">
+          <div style="min-width:560px">
+            <div style="display:grid;grid-template-columns:minmax(0,2fr) 90px 110px 120px;gap:16px;padding:10px 0;font-size:12px;color:#8a92a3;border-bottom:1px solid #eef0f4"><span>File</span><span style="text-align:right">Rows</span><span>Status</span><span style="text-align:right">Imported</span></div>
+            <sc-for list="{{ imports }}" as="i" hint-placeholder-count="2">
+              <div style="display:grid;grid-template-columns:minmax(0,2fr) 90px 110px 120px;gap:16px;align-items:center;padding:13px 0;font-size:13px;border-bottom:1px solid #f4f6fa">
+                <span style="display:flex;align-items:center;gap:10px;min-width:0"><span style="width:28px;height:28px;flex-shrink:0;border-radius:8px;background:#e8eeff;color:#315CF8;display:grid;place-items:center;font-size:9px;font-weight:700">{{ i.ext }}</span><span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ i.name }}</span></span>
+                <span style="text-align:right;color:#5b6372">{{ i.rows }}</span>
+                <span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:#1f9d5c;background:#e7f7ee">Processed</span></span>
+                <span style="text-align:right;color:#8a92a3">{{ i.when }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#315CF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 16v-4M12 8h.01"></path></svg>Expected file format</div>
+        <p style="margin:0;font-size:14px;color:#5b6372">Your file needs a header row and one text column. Recognized headers:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ headerChips }}" as="c" hint-placeholder-count="11"><span style="padding:4px 10px;border-radius:8px;background:#eef2ff;color:#2449d6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:500">{{ c }}</span></sc-for>
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.55;color:#5b6372;text-wrap:pretty">Optional <code style="font-family:ui-monospace,Menlo,monospace;color:#111925">date</code> and <code style="font-family:ui-monospace,Menlo,monospace;color:#111925">author</code> columns are auto-detected. Any other columns are kept in each row’s metadata.</p>
+        <pre style="margin:0;padding:16px 18px;border-radius:12px;background:#0f1630;color:#dbe3ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.8;overflow-x:auto">text,date,author,source
+"The delivery was super fast and great",2026-06-01,@user1,twitter
+"Worst support ever, still no refund",2026-06-02,john@x.com,email</pre>
+        <p style="margin:0;font-size:13px;color:#8a92a3">Once processed, results appear in <a href="#" sc-camel-on-click="{{ goAnalytics }}" style="font-weight:500">Analytics</a> (filter by source <code style="font-family:ui-monospace,Menlo,monospace;color:#111925">csv_import</code>).</p>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isFeedback }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div>
+          <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Feedback</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#5b6372">{{ fbCountLabel }}</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" sc-camel-on-click="{{ goImport }}" style="height:36px;padding:0 14px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#111925;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#f4f6fa"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"></path></svg>Import CSV</button>
+          <button type="button" sc-camel-on-click="{{ openPaste }}" style="height:36px;padding:0 14px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#111925;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#f4f6fa"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v4H9zM16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>Paste</button>
+          <button type="button" sc-camel-on-click="{{ openAdd }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:#315CF8;color:#fff;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#2449d6"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add feedback</button>
+        </div>
+      </div>
+
+      <sc-if value="{{ fbComposer }}" hint-placeholder-val="{{ false }}">
+        <form sc-camel-on-submit="{{ fbSave }}" style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px">
+          <div style="font-size:15px;font-weight:600">{{ fbComposerTitle }}</div>
+          <textarea rows="3" sc-camel-auto-focus="" value="{{ fbDraft }}" sc-camel-on-change="{{ setFbDraft }}" placeholder="{{ fbComposerHint }}" style="border:1px solid transparent;border-radius:12px;background:#f4f6fa;padding:12px 14px;font-family:Inter,sans-serif;font-size:14px;color:#111925;outline:none;resize:vertical" style-focus="background:#fff;border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)"></textarea>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+            <label style="position:relative;display:flex;align-items:center">
+              <sc-raw-select value="{{ fbDraftSource }}" sc-camel-on-change="{{ setFbDraftSource }}" style="height:36px;padding:0 32px 0 12px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#111925;outline:none;cursor:pointer">
+                <sc-for list="{{ fbSourceOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o }}">{{ o }}</option></sc-for>
+              </sc-raw-select>
+              <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+            </label>
+            <span style="font-size:12px;color:#8a92a3">Sentiment is detected automatically.</span>
+            <div style="flex:1"></div>
+            <button type="button" sc-camel-on-click="{{ fbCancel }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:transparent;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#5b6372;cursor:pointer" style-hover="background:#f4f6fa">Cancel</button>
+            <button type="submit" style="height:36px;padding:0 16px;border:0;border-radius:10px;background:#315CF8;color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#2449d6">Save</button>
+          </div>
+        </form>
+      </sc-if>
+
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 22px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <label style="position:relative;display:flex;align-items:center;flex:1 1 260px">
+            <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8a92a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:12px"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 1 0 0-16M21 21l-4.3-4.3"></path></svg>
+            <input value="{{ fbQ }}" sc-camel-on-change="{{ setFbQ }}" placeholder="Search feedback…" style="width:100%;height:36px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;padding:0 12px 0 36px;font-family:Inter,sans-serif;font-size:13px;color:#111925;outline:none" style-focus="border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)">
+          </label>
+          <sc-for list="{{ fbFilters }}" as="f" hint-placeholder-count="3">
+            <label style="position:relative;display:flex;align-items:center">
+              <sc-raw-select value="{{ f.value }}" sc-camel-on-change="{{ f.set }}" style="height:36px;padding:0 32px 0 12px;border:1px solid {{ f.border }};border-radius:10px;background:{{ f.bg }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:{{ f.color }};cursor:pointer;outline:none">
+                <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+              </sc-raw-select>
+              <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+            </label>
+          </sc-for>
+        </div>
+        <div style="margin-top:12px;overflow-x:auto">
+          <div style="min-width:820px">
+            <div style="display:grid;grid-template-columns:minmax(0,3fr) 120px 100px 120px 140px 80px;gap:16px;padding:10px 0;font-size:12px;color:#8a92a3;border-bottom:1px solid #eef0f4"><span>Feedback</span><span>Source</span><span>Sentiment</span><span>Status</span><span>Assignee</span><span style="text-align:right">When</span></div>
+            <sc-for list="{{ fbRows }}" as="f" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:minmax(0,3fr) 120px 100px 120px 140px 80px;gap:16px;align-items:center;padding:14px 0;font-size:13px;border-bottom:1px solid #f4f6fa">
+                <span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="color:#111925;text-wrap:pretty">{{ f.text }}</span><span style="font-size:12px;color:#8a92a3">{{ f.author }}</span></span>
+                <span style="color:#5b6372">{{ f.source }}</span>
+                <span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:{{ f.sColor }};background:{{ f.sBg }}">{{ f.sLabel }}</span></span>
+                <span><button type="button" sc-camel-on-click="{{ f.cycle }}" title="Click to change status" style="border:0;font-family:Inter,sans-serif;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:{{ f.stColor }};background:{{ f.stBg }};cursor:pointer">{{ f.status }}</button></span>
+                <span style="display:flex;align-items:center;gap:8px;color:#5b6372;min-width:0"><span style="width:24px;height:24px;flex-shrink:0;border-radius:50%;background:{{ f.whoBg }};color:{{ f.whoColor }};display:grid;place-items:center;font-size:10px;font-weight:600">{{ f.whoInit }}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ f.who }}</span></span>
+                <span style="text-align:right;color:#8a92a3">{{ f.when }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ fbEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:40px 0;text-align:center;font-size:14px;color:#5b6372">No feedback matches.</div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isListening }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div style="max-width:720px">
+          <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Listening</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#5b6372;text-wrap:pretty">Track brands, keywords and competitors with Boolean queries across Reddit and YouTube. Active monitors run every hour.</p>
+          <p style="margin:4px 0 0;font-size:13px;color:#8a92a3;display:flex;flex-wrap:wrap;gap:4px">You'll need the brand names or keywords you want to watch. <a href="#" style="font-weight:500">Step-by-step guide ↗</a></p>
+        </div>
+        <button type="button" sc-camel-on-click="{{ openMon }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:#315CF8;color:#fff;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#2449d6"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New monitor</button>
+      </div>
+
+      <sc-if value="{{ monForm }}" hint-placeholder-val="{{ false }}">
+        <form sc-camel-on-submit="{{ monSave }}" style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+          <div style="font-size:15px;font-weight:600">New monitor</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Name
+              <input required="" sc-camel-auto-focus="" value="{{ monName }}" sc-camel-on-change="{{ setMonName }}" placeholder="e.g. Brand mentions" style="height:40px;border:1px solid transparent;border-radius:10px;background:#f4f6fa;padding:0 12px;font-family:Inter,sans-serif;font-size:13px;color:#111925;outline:none" style-focus="background:#fff;border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500">Boolean query
+              <input required="" value="{{ monQuery }}" sc-camel-on-change="{{ setMonQuery }}" placeholder="&quot;SentimentOS&quot; AND (pricing OR refund)" style="height:40px;border:1px solid transparent;border-radius:10px;background:#f4f6fa;padding:0 12px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#111925;outline:none" style-focus="background:#fff;border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)">
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+            <span style="font-size:13px;font-weight:500;margin-right:4px">Platforms</span>
+            <sc-for list="{{ monPlats }}" as="p" hint-placeholder-count="2">
+              <button type="button" sc-camel-on-click="{{ p.toggle }}" style="height:32px;padding:0 12px;border:1px solid {{ p.border }};border-radius:999px;background:{{ p.bg }};color:{{ p.color }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer">{{ p.label }}</button>
+            </sc-for>
+            <div style="flex:1"></div>
+            <button type="button" sc-camel-on-click="{{ monCancel }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:transparent;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#5b6372;cursor:pointer" style-hover="background:#f4f6fa">Cancel</button>
+            <button type="submit" style="height:36px;padding:0 16px;border:0;border-radius:10px;background:#315CF8;color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#2449d6">Create monitor</button>
+          </div>
+        </form>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px">
+        <sc-for list="{{ monitors }}" as="m" hint-placeholder-count="2">
+          <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div style="font-size:15px;font-weight:600">{{ m.name }}</div>
+              <button type="button" sc-camel-on-click="{{ m.toggle }}" aria-label="Toggle monitor" style="width:36px;height:20px;flex-shrink:0;border:0;border-radius:999px;background:{{ m.trackBg }};padding:2px;cursor:pointer;display:flex;justify-content:{{ m.knobPos }};transition:background .2s"><span style="width:16px;height:16px;border-radius:50%;background:#fefefe"></span></button>
+            </div>
+            <code style="padding:10px 12px;border-radius:10px;background:#f4f6fa;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#111925;overflow-wrap:anywhere">{{ m.query }}</code>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <sc-for list="{{ m.plats }}" as="p" hint-placeholder-count="2"><span style="padding:3px 10px;border-radius:999px;background:#eef2ff;color:#315CF8;font-size:12px;font-weight:500">{{ p }}</span></sc-for>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid #f4f6fa;font-size:12px;color:#5b6372"><span><span style="font-weight:600;color:#111925">{{ m.mentions }}</span> mentions · 24h</span><span>{{ m.status }}</span></div>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ noMonitors }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:48px 24px;text-align:center;font-size:14px;color:#5b6372">No monitors yet. Create one to start tracking mentions.</div>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSources }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div>
+        <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Sources</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:#5b6372">Connect review platforms — new reviews are pulled in and analyzed automatically.</p>
+      </div>
+
+      <sc-if value="{{ hasConnected }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 22px">
+          <div style="font-size:15px;font-weight:600">Connected</div>
+          <div style="margin-top:6px;display:flex;flex-direction:column">
+            <sc-for list="{{ connectedList }}" as="c" hint-placeholder-count="1">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f4f6fa;font-size:13px">
+                <span style="width:30px;height:30px;border-radius:9px;background:#e8eeff;display:grid;place-items:center"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#315CF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.d }}"></path></svg></span>
+                <span style="flex:1;min-width:140px;font-weight:600">{{ c.name }}</span>
+                <span style="display:flex;align-items:center;gap:6px;color:#1f9d5c;font-weight:500"><span style="width:7px;height:7px;border-radius:50%;background:#2fbf71"></span>Syncing · last run {{ c.last }}</span>
+                <button type="button" sc-camel-on-click="{{ c.disconnect }}" style="height:30px;padding:0 10px;border:0;border-radius:8px;background:transparent;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#5b6372;cursor:pointer" style-hover="background:#fdecec;color:#d23c41">Disconnect</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+        <sc-for list="{{ sourceCards }}" as="s" hint-placeholder-count="8">
+          <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="width:38px;height:38px;border-radius:11px;background:#eef2ff;display:grid;place-items:center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#315CF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ s.d }}"></path></svg></span>
+              <span style="flex:1;font-size:15px;font-weight:600">{{ s.name }}</span>
+              <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;color:#1f9d5c;background:#e7f7ee">Connected</span></sc-if>
+            </div>
+            <p style="margin:0;font-size:13px;line-height:1.5;color:#5b6372;text-wrap:pretty">{{ s.desc }}</p>
+            <p style="margin:0;font-size:12px;line-height:1.5;color:#8a92a3;text-wrap:pretty">{{ s.need }} <a href="#" style="font-weight:500">Guide ↗</a></p>
+            <div style="margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+              <button type="button" sc-camel-on-click="{{ s.act }}" style="height:36px;padding:0 14px;border:{{ s.btnBorder }};border-radius:10px;background:{{ s.btnBg }};color:{{ s.btnColor }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer">{{ s.btn }}</button>
+              <sc-if value="{{ s.sandbox }}" hint-placeholder-val="{{ false }}">
+                <label title="Use only for a Salesforce test copy (test.salesforce.com)" style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5b6372;cursor:pointer"><input type="checkbox" style="width:15px;height:15px;margin:0;accent-color:#315CF8">Sandbox</label>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:960px;width:100%;margin:0 auto">
+      <div>
+        <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Team</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:#5b6372">Invite teammates and manage access to this workspace.</p>
+      </div>
+      <form sc-camel-on-submit="{{ invite }}" style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#315CF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 7l9 6 9-6"></path></svg>Invite a teammate</div>
+          <p style="margin:6px 0 0;font-size:13px;color:#5b6372">They'll get an email link to sign up and join with the chosen role.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <input type="email" value="{{ invEmail }}" sc-camel-on-change="{{ setInvEmail }}" placeholder="teammate@company.com" style="flex:1 1 240px;height:40px;border:1px solid transparent;border-radius:10px;background:#f4f6fa;padding:0 12px;font-family:Inter,sans-serif;font-size:13px;color:#111925;outline:none" style-focus="background:#fff;border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)">
+          <label style="position:relative;display:flex;align-items:center">
+            <sc-raw-select value="{{ invRole }}" sc-camel-on-change="{{ setInvRole }}" style="height:40px;padding:0 32px 0 12px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:#111925;outline:none;cursor:pointer"><option value="Member">Member</option><option value="Admin">Admin</option><option value="Viewer">Viewer</option></sc-raw-select>
+            <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+          </label>
+          <button type="submit" disabled="{{ invDisabled }}" style="height:40px;padding:0 16px;border:0;border-radius:10px;background:{{ invBg }};color:#fff;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:{{ invCursor }}">Send invite</button>
+        </div>
+      </form>
+
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:8px 22px">
+        <div style="padding:12px 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;color:#8a92a3;text-transform:uppercase">Members · {{ memberCount }}</div>
+        <sc-for list="{{ members }}" as="m" hint-placeholder-count="3">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #f4f6fa">
+            <span style="width:36px;height:36px;flex-shrink:0;border-radius:50%;background:{{ m.avBg }};color:{{ m.avColor }};display:grid;place-items:center;font-size:12px;font-weight:600">{{ m.init }}</span>
+            <span style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column"><span style="font-size:14px;font-weight:600">{{ m.name }}</span><span style="font-size:12px;color:#5b6372">{{ m.email }}</span></span>
+            <sc-if value="{{ m.pending }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;color:#b26a00;background:#fff4e0">Invite sent</span></sc-if>
+            <sc-if value="{{ m.owner }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;color:#111925;background:#f1f3f7">Owner</span></sc-if>
+            <sc-if value="{{ m.editable }}" hint-placeholder-val="{{ false }}">
+              <label style="position:relative;display:flex;align-items:center">
+                <sc-raw-select value="{{ m.role }}" sc-camel-on-change="{{ m.setRole }}" style="height:32px;padding:0 28px 0 10px;border:1px solid #e6eaf2;border-radius:8px;background:#fff;font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:#111925;outline:none;cursor:pointer"><option value="Admin">Admin</option><option value="Member">Member</option><option value="Viewer">Viewer</option></sc-raw-select>
+                <svg width="12" height="12" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:9px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+              </label>
+              <button type="button" sc-camel-on-click="{{ m.remove }}" aria-label="Remove" style="width:32px;height:32px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer" style-hover="background:#fdecec"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8a92a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg></button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAlerts }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div style="max-width:720px">
+          <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Alerts</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#5b6372;text-wrap:pretty">Negative-sentiment and mention-volume spikes, checked every 15 minutes against the prior 7 days.</p>
+          <p style="margin:4px 0 0;font-size:13px;color:#8a92a3;display:flex;flex-wrap:wrap;gap:4px">Thresholds decide how big a spike must be before an alert opens. <a href="#" style="font-weight:500">Step-by-step guide ↗</a></p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button type="button" sc-camel-on-click="{{ toggleThresholds }}" style="height:36px;padding:0 14px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#111925;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#f4f6fa"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>Thresholds</button>
+          <button type="button" sc-camel-on-click="{{ runDetection }}" style="height:36px;padding:0 14px;border:0;border-radius:10px;background:#315CF8;color:#fff;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#2449d6"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>{{ runLabel }}</button>
+        </div>
+      </div>
+
+      <sc-if value="{{ thrOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:15px;font-weight:600">Thresholds</div><span style="font-size:12px;color:#8a92a3">Changes apply to the next run</span></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px 32px">
+            <sc-for list="{{ thresholds }}" as="t" hint-placeholder-count="3">
+              <label style="display:flex;flex-direction:column;gap:10px">
+                <span style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:500">{{ t.label }}</span><span style="font-weight:600;color:#315CF8">{{ t.display }}</span></span>
+                <input type="range" min="{{ t.min }}" max="{{ t.max }}" step="{{ t.step }}" value="{{ t.value }}" sc-camel-on-change="{{ t.set }}" style="width:100%;accent-color:#315CF8">
+                <span style="font-size:12px;color:#8a92a3">{{ t.hint }}</span>
+              </label>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;gap:2px;padding:3px;background:#eef0f4;border-radius:10px;align-self:flex-start">
+        <sc-for list="{{ alertTabs }}" as="t" hint-placeholder-count="3">
+          <button type="button" sc-camel-on-click="{{ t.go }}" style="height:30px;padding:0 12px;border:0;border-radius:8px;background:{{ t.bg }};color:{{ t.color }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px">{{ t.label }}<span style="font-size:11px;color:#8a92a3">{{ t.count }}</span></button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ alertRows }}" as="a" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px">
+            <span style="width:38px;height:38px;flex-shrink:0;border-radius:11px;background:{{ a.tint }};display:grid;place-items:center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="{{ a.color }}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.icon }}"></path></svg></span>
+            <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span style="font-size:14px;font-weight:600">{{ a.title }}</span><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;color:{{ a.color }};background:{{ a.tint }}">{{ a.sev }}</span></div>
+              <div style="font-size:13px;color:#5b6372;text-wrap:pretty">{{ a.desc }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#8a92a3"><span><span style="font-weight:600;color:{{ a.color }}">{{ a.metric }}</span> vs 7-day baseline</span><span>{{ a.scope }}</span><span>{{ a.when }}</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="button" sc-camel-on-click="{{ goFeedback }}" style="height:32px;padding:0 12px;border:1px solid #e6eaf2;border-radius:8px;background:#fff;font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:#111925;cursor:pointer" style-hover="background:#f4f6fa">View mentions</button>
+              <button type="button" sc-camel-on-click="{{ a.toggle }}" style="height:32px;padding:0 12px;border:0;border-radius:8px;background:{{ a.btnBg }};font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:{{ a.btnColor }};cursor:pointer">{{ a.btn }}</button>
+            </div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noAlerts }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:48px 24px;text-align:center;font-size:14px;color:#5b6372">No alerts here.</div>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isBilling }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div>
+        <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Billing</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:#5b6372">Your plan, your trial, and your payments.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 320px;background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:20px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span style="width:40px;height:40px;border-radius:12px;background:#e7f7ee;display:grid;place-items:center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#1f9d5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>
+          <div style="flex:1;min-width:160px">
+            <div style="font-size:12px;color:#8a92a3">Current plan</div>
+            <div style="margin-top:2px;font-size:16px;font-weight:600">Start-up · Free trial</div>
+            <div style="margin-top:2px;font-size:13px;color:#5b6372">Trial ends Oct 30, 2026 · 14 days left</div>
+          </div>
+          <div style="flex:1 1 160px;max-width:220px;display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#5b6372"><span>Mentions used</span><span style="font-weight:600;color:#111925">3,240 / 5,000</span></div>
+            <div style="height:6px;border-radius:999px;background:#f4f6fa;overflow:hidden"><div style="height:100%;width:65%;background:#315CF8;border-radius:999px"></div></div>
+          </div>
+        </div>
+        <div style="flex:1 1 320px;background:#0f1630;color:#fff;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+          <div style="font-size:15px;font-weight:600">Online payments aren't available yet</div>
+          <div style="font-size:13px;line-height:1.55;color:#c3d0ff">You can't subscribe from this page right now. Email <a href="mailto:sales@sentimentos.io" style="color:#fff;font-weight:600;text-decoration:underline">sales@sentimentos.io</a> and we'll set up your plan.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:8px">
+        <div style="font-family:Manrope,sans-serif;font-size:20px;font-weight:600;letter-spacing:-.02em">Choose a plan</div>
+        <div style="display:flex;gap:2px;padding:3px;background:#eef0f4;border-radius:10px">
+          <sc-for list="{{ billCycles }}" as="c" hint-placeholder-count="2">
+            <button type="button" sc-camel-on-click="{{ c.go }}" style="height:30px;padding:0 14px;border:0;border-radius:8px;background:{{ c.bg }};color:{{ c.color }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px">{{ c.label }}<sc-if value="{{ c.save }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;color:#1f9d5c">Save ~25%</span></sc-if></button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <sc-for list="{{ plans }}" as="p" hint-placeholder-count="5">
+          <div style="position:relative;background:#fff;border:{{ p.border }};border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:16px;font-weight:600">{{ p.name }}</span><sc-if value="{{ p.current }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;color:#1f9d5c;background:#e7f7ee">Current</span></sc-if><sc-if value="{{ p.pop }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;color:#315CF8;background:#eef2ff">Most popular</span></sc-if></div>
+              <div style="margin-top:4px;font-size:13px;color:#5b6372;min-height:36px">{{ p.desc }}</div>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:4px"><span style="font-family:Manrope,sans-serif;font-size:32px;font-weight:600;letter-spacing:-.03em">{{ p.price }}</span><span style="font-size:13px;color:#5b6372">{{ p.per }}</span></div>
+            <div style="font-size:12px;color:#8a92a3;margin-top:-8px">{{ p.sub }}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid #f4f6fa;flex:1">
+              <sc-for list="{{ p.feats }}" as="f" hint-placeholder-count="4">
+                <div style="display:flex;gap:8px;font-size:13px;color:#111925"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#315CF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><path d="M20 6 9 17l-5-5"></path></svg>{{ f }}</div>
+              </sc-for>
+            </div>
+            <a href="mailto:sales@sentimentos.io" style="height:40px;border-radius:10px;border:{{ p.btnBorder }};background:{{ p.btnBg }};color:{{ p.btnColor }};display:grid;place-items:center;font-size:13px;font-weight:500">{{ p.cta }}</a>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:28px clamp(16px,3vw,32px) 48px;display:flex;flex-direction:column;gap:20px;max-width:1440px;width:100%">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+        <div>
+          <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:28px;font-weight:600;letter-spacing:-.03em">Activity</h1>
+          <p style="margin:6px 0 0;font-size:14px;color:#5b6372">Who did what in your organization, over the last 90 days.</p>
+        </div>
+        <button type="button" style="height:36px;padding:0 14px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;color:#111925;display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:#f4f6fa"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>Export</button>
+      </div>
+      <div style="background:#fff;border:1px solid #eef0f4;border-radius:16px;padding:18px 22px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <label style="position:relative;display:flex;align-items:center;flex:1 1 260px">
+            <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8a92a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:12px"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 1 0 0-16M21 21l-4.3-4.3"></path></svg>
+            <input value="{{ actQ }}" sc-camel-on-change="{{ setActQ }}" placeholder="Search person or target…" style="width:100%;height:36px;border:1px solid #e6eaf2;border-radius:10px;background:#fff;padding:0 12px 0 36px;font-family:Inter,sans-serif;font-size:13px;color:#111925;outline:none" style-focus="border-color:#315CF8;box-shadow:0 0 0 3px rgba(49,92,248,.12)">
+          </label>
+          <sc-for list="{{ actFilters }}" as="f" hint-placeholder-count="2">
+            <label style="position:relative;display:flex;align-items:center">
+              <sc-raw-select value="{{ f.value }}" sc-camel-on-change="{{ f.set }}" style="height:36px;padding:0 32px 0 12px;border:1px solid {{ f.border }};border-radius:10px;background:{{ f.bg }};font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:{{ f.color }};cursor:pointer;outline:none">
+                <sc-for list="{{ f.options }}" as="o" hint-placeholder-count="3"><option value="{{ o }}">{{ o }}</option></sc-for>
+              </sc-raw-select>
+              <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;right:11px;pointer-events:none"><path d="m6 9 6 6 6-6"></path></svg>
+            </label>
+          </sc-for>
+        </div>
+        <div style="margin-top:12px;overflow-x:auto">
+          <div style="min-width:900px">
+            <div style="display:grid;grid-template-columns:24px 160px minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) 120px minmax(0,1.2fr);gap:14px;padding:10px 0;font-size:12px;color:#8a92a3;border-bottom:1px solid #eef0f4"><span></span><span>When</span><span>Who</span><span>Did</span><span>To</span><span>IP</span><span>Device</span></div>
+            <sc-for list="{{ actRows }}" as="r" hint-placeholder-count="8">
+              <div style="border-bottom:1px solid #f4f6fa;background:{{ r.rowBg }}">
+                <div sc-camel-on-click="{{ r.toggle }}" style="display:grid;grid-template-columns:24px 160px minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1fr) 120px minmax(0,1.2fr);gap:14px;align-items:center;padding:13px 0;font-size:13px;cursor:{{ r.cursor }}">
+                  <span style="display:grid;place-items:center;color:#8a92a3;transform:{{ r.chev }};transition:transform .2s"><sc-if value="{{ r.fail }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></sc-if></span>
+                  <span style="color:#5b6372;font-variant-numeric:tabular-nums">{{ r.when }}</span>
+                  <span style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.who }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;color:{{ r.didColor }};font-weight:{{ r.didW }}"><sc-if value="{{ r.fail }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#d23c41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0M12 9v4M12 17h.01"></path></svg></sc-if>{{ r.did }}</span>
+                  <span style="color:#5b6372;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.to }}</span>
+                  <span style="color:#5b6372;font-family:ui-monospace,Menlo,monospace;font-size:12px">{{ r.ip }}</span>
+                  <span style="color:#5b6372">{{ r.device }}</span>
+                </div>
+                <sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+                  <div style="margin:0 0 14px 38px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid #f6d5d6;font-size:12px;color:#5b6372;display:flex;flex-wrap:wrap;gap:6px 24px"><span><span style="font-weight:600;color:#111925">Reason:</span> {{ r.reason }}</span><span><span style="font-weight:600;color:#111925">Location:</span> {{ r.loc }}</span><span><span style="font-weight:600;color:#111925">Method:</span> {{ r.method }}</span></div>
+                </sc-if>
+              </div>
+            </sc-for>
+            <sc-if value="{{ noAct }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:40px 0;text-align:center;font-size:14px;color:#5b6372">No activity matches.</div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:80px 24px;text-align:center">
+        <div style="font-family:Manrope,sans-serif;font-size:22px;font-weight:600;letter-spacing:-.02em">{{ activeLabel }}</div>
+        <div style="font-size:14px;color:#5b6372">This section is on the way.</div>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;defaultRange&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;7d&quot;,&quot;30d&quot;,&quot;90d&quot;,&quot;1y&quot;],&quot;default&quot;:&quot;30d&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showRecent&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+const ICONS = {
+  dashboard: 'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+  analytics: 'M3 3v18h18M8 17v-4M13 17V8M18 17v-7',
+  feedback: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  listening: 'M12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4M16.24 7.76a6 6 0 0 1 0 8.49M7.76 16.24a6 6 0 0 1 0-8.49M19.07 4.93a10 10 0 0 1 0 14.14M4.93 19.07a10 10 0 0 1 0-14.14',
+  competitors: 'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 6a6 6 0 1 0 0 12 6 6 0 1 0 0-12M12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4',
+  influencers: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z',
+  reports: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5',
+  alerts: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+  sources: 'M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z',
+  import: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12',
+  team: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
+  org: 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v8h4M18 9h2a2 2 0 0 1 2 2v11h-4M10 6h4M10 10h4M10 14h4M10 18h4',
+  billing: 'M2 5h20v14H2zM2 10h20',
+  activity: 'M22 12h-4l-3 9L9 3l-3 9H2',
+  settings: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+  helpq: 'M7.9 20A9 9 0 1 0 4 16.1L2 22zM9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01',
+  help: 'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01'
+};
+const NAV = [
+  { title: 'Overview', items: [['dashboard','Dashboard'],['analytics','Analytics'],['feedback','Feedback',24],['listening','Listening']] },
+  { title: 'Insights', items: [['competitors','Competitors'],['influencers','Influencers'],['reports','Reports'],['alerts','Alerts',3]] },
+  { title: 'Data', items: [['sources','Sources'],['import','Import data']] },
+  { title: 'Workspace', items: [['team','Team'],['org','Organization'],['billing','Billing'],['activity','Activity']] }
+];
+const FILTERS = [
+  ['product','All products',['All products','Mobile app','Web app','Checkout']],
+  ['channel','All channels',['All channels','Social','Reviews','Support','Surveys']],
+  ['source','All sources',['All sources','App Store','Google Play','X','Instagram','Reddit','Zendesk']],
+  ['sentiment','All sentiments',['All sentiments','Positive','Neutral','Negative']],
+  ['topic','All topics',['All topics','Delivery','Pricing','App performance','Customer support','Product quality','Refunds']]
+];
+const TOPICS = [['Delivery',.24,[.38,.22,.40]],['App performance',.19,[.44,.26,.30]],['Customer support',.16,[.58,.22,.20]],['Pricing',.14,[.30,.38,.32]],['Product quality',.11,[.66,.22,.12]],['Refunds',.08,[.20,.25,.55]]];
+const CHANNELS = [['AS','App Store',.26,.42],['GP','Google Play',.21,.31],['X','X',.17,-.08],['IG','Instagram',.14,.36],['R','Reddit',.12,.12],['ZD','Zendesk tickets',.10,-.21]];
+const RECENT = [
+  ['GP','Google Play','Delivery','Order arrived two days late and tracking never updated.','neg','4m ago'],
+  ['AS','App Store','Product quality','Love the new widget — finally see everything at a glance.','pos','12m ago'],
+  ['X','X','Customer support','Support replied in under an hour, honestly impressed.','pos','26m ago'],
+  ['ZD','Zendesk','Refunds','Still waiting on my refund after 10 days. No updates.','neg','41m ago'],
+  ['R','Reddit','Pricing','Pricing is fair for what you get, but the annual plan is confusing.','neu','1h ago'],
+  ['IG','Instagram','App performance','App feels much faster since the last update.','pos','2h ago']
+];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const END = new Date(2026, 9, 16);
+const fmt = v => Math.round(v).toLocaleString('en-US');
+const fd = d => MON[d.getMonth()] + ' ' + d.getDate();
+const SENT = { pos: ['Positive','#1f9d5c','#e7f7ee'], neu: ['Neutral','#5b6372','#f1f3f7'], neg: ['Negative','#d23c41','#fdecec'] };
+
+const A_FILTERS = [
+  ['aSource','All sources',['All sources','App Store','Google Play','X','Instagram','Reddit','Zendesk']],
+  ['aPolarity','All polarities',['All polarities','Positive','Neutral','Negative']],
+  ['aInterval','Daily',['Daily','Weekly']]
+];
+const EMOTIONS = [['Joy',.28,'#2fbf71'],['Trust',.19,'#315CF8'],['Frustration',.17,'#e5484d'],['Anticipation',.14,'#8fb0ff'],['Anger',.09,'#b8323a'],['Surprise',.08,'#a7b4d6'],['Sadness',.05,'#5b6372']];
+const MENTIONS = [
+  ['Order arrived two days late and tracking never updated.','neg','Google Play','Priya S.','4m ago'],
+  ['Love the new widget — finally see everything at a glance.','pos','App Store','danielk','12m ago'],
+  ['Support replied in under an hour, honestly impressed.','pos','X','@maya_builds','26m ago'],
+  ['Still waiting on my refund after 10 days. No updates.','neg','Zendesk','Ravi M.','41m ago'],
+  ['Pricing is fair, but the annual plan is confusing.','neu','Reddit','u/quietcoder','1h ago'],
+  ['App feels much faster since the last update.','pos','Instagram','@aanya.k','2h ago'],
+  ['Checkout keeps failing on my Android phone.','neg','Google Play','Tom H.','3h ago'],
+  ['Would be great to export reports as PDF.','neu','App Store','lenaw','5h ago']
+];
+const POL = { Positive: 'pos', Neutral: 'neu', Negative: 'neg' };
+const PAGES = ['dashboard','analytics','import','feedback','listening','sources','team','alerts','billing','activity'];
+const ALERTS0 = [
+  { id: 1, kind: 'neg', title: 'Negative sentiment spike · Delivery', desc: 'Complaints about late orders and missing tracking updates rose sharply on Google Play and X.', metric: '+142%', scope: 'Google Play, X', when: '18 min ago', sev: 'High', open: true },
+  { id: 2, kind: 'vol', title: 'Mention volume spike · Refunds', desc: 'Refund-related mentions are well above normal, mostly from Zendesk tickets.', metric: '+86%', scope: 'Zendesk', when: '2 h ago', sev: 'Medium', open: true },
+  { id: 3, kind: 'neg', title: 'Negative sentiment spike · Checkout', desc: 'Android users report checkout failures after the latest release.', metric: '+64%', scope: 'Google Play', when: 'Yesterday', sev: 'Medium', open: true },
+  { id: 4, kind: 'vol', title: 'Mention volume spike · Brand', desc: 'A Reddit thread comparing SentimentOS with competitors drove extra mentions.', metric: '+51%', scope: 'Reddit', when: 'Oct 12', sev: 'Low', open: false }
+];
+const SEV = { High: ['#d23c41', '#fdecec'], Medium: ['#b26a00', '#fff4e0'], Low: ['#315CF8', '#eef2ff'] };
+const PLANS = [
+  { name: 'Start-up', desc: 'Suitable for early-stage start-ups', m: 199, a: 159, f: ['3 keywords · 5,000 mentions / mo', '5 users', 'AI Sentiment Analysis'], current: 1 },
+  { name: 'SMB', desc: 'Suitable for SMB companies', m: 299, a: 225, f: ['7 keywords · 10,000 mentions / mo', '15 users', 'Priority support', 'AI Sentiment Analysis'] },
+  { name: 'Scaling', desc: 'For medium and scaling companies', m: 499, a: 369, pop: 1, f: ['12 keywords · 50,000 mentions / mo', 'Unlimited users', 'Priority support', 'Flash Search', 'AI Sentiment Analysis', 'AI Events Detection', 'AI Brand Assistant', 'AI Insights (5 projects)', 'AI Topics (5 projects)', 'Smart Context Search (add-on)'] },
+  { name: 'Growth', desc: 'For established brands', m: 599, a: 449, f: ['50 keywords · 150,000 mentions / mo', 'Everything in Scaling', 'AI Insights (10 projects)', 'Unlimited AI Topics', 'Client Success Lead', 'Advanced Reports'] },
+  { name: 'Enterprise', desc: 'For industry leaders & large-scale enterprises', ent: 1, f: ['Custom keywords & mentions', 'Everything in Growth', 'Unlimited AI Insights', 'Dedicated consulting'] }
+];
+const ACT = [
+  ['16/10/2026, 16:13:39', 'test@sentimentos.io', 'Signed in', 'themselves', '49.43.170.162', 'Chrome 155 on macOS', 'auth'],
+  ['16/10/2026, 15:58:02', 'priya@sentimentos.io', 'Connected a source', 'Google Reviews', '103.251.141.99', 'Safari 19 on macOS', 'source'],
+  ['16/10/2026, 15:54:20', 'test@sentimentos.io', 'Invited a teammate', 'daniel@sentimentos.io', '49.43.170.162', 'Chrome 155 on macOS', 'team'],
+  ['15/10/2026, 15:34:56', 'test@sentimentos.io', 'Imported data', 'app-store-reviews-sep.csv', '49.43.170.162', 'Chrome 155 on macOS', 'data'],
+  ['07/10/2026, 16:31:02', 'daniel@sentimentos.io', 'Signed in', 'themselves', '49.43.170.229', 'Chrome 154 on Windows', 'auth'],
+  ['07/10/2026, 11:43:50', 'priya@sentimentos.io', 'Changed alert thresholds', 'Alerts', '103.251.141.99', 'Safari 19 on macOS', 'settings'],
+  ['17/09/2026, 15:36:13', 'test@sentimentos.io', 'Signed in', 'themselves', '49.43.170.119', 'Chrome 152 on macOS', 'auth'],
+  ['17/09/2026, 15:36:04', 'test@sentimentos.io', 'Failed sign-in attempt', 'themselves', '49.43.170.119', 'Chrome 152 on macOS', 'auth', 'fail'],
+  ['15/09/2026, 12:00:10', 'test@sentimentos.io', 'Signed in', 'themselves', '103.251.141.99', 'Chrome 151 on macOS', 'auth']
+];
+const ACT_TYPES = { 'All activity': null, 'Sign-ins': 'auth', 'Team changes': 'team', 'Sources': 'source', 'Data imports': 'data', 'Settings': 'settings' };
+const STATUS = { 'Open': ['#315CF8','#eef2ff'], 'In progress': ['#b26a00','#fff4e0'], 'Resolved': ['#1f9d5c','#e7f7ee'] };
+const STATUS_ORDER = ['Open','In progress','Resolved'];
+const WHO = ['Priya Shah','Daniel Kim','Unassigned','Test Account','Priya Shah','Unassigned','Daniel Kim','Test Account'];
+const initials = n => n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const guessSent = t => /love|great|fast|good|impressed|amazing|thanks/i.test(t) ? 'pos' : /late|bad|worst|refund|fail|broken|slow|never|waiting/i.test(t) ? 'neg' : 'neu';
+const SRC_CARDS = [
+  ['meta','Meta (Facebook)','M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z','Ratings and recommendations from your Facebook Page.',"You'll need to be an admin of your Facebook Page.",'Connect with Meta'],
+  ['reddit','Reddit','M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16M5 18a1 1 0 1 0 0 2 1 1 0 1 0 0-2','Posts from a subreddit or keyword search, synced automatically.',"You'll need a Reddit account and a free “script” app (client ID + secret).",'Connect Reddit'],
+  ['youtube','YouTube','M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17M10 15l5-3-5-3z','Comments from a video or an entire channel, synced automatically.',"You'll need a free YouTube Data API key from Google Cloud.",'Connect YouTube'],
+  ['judgeme','Judge.me','M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z','Product reviews from your Shopify store, synced automatically.',"You'll need your .myshopify.com address and Judge.me private API token.",'Connect store'],
+  ['google','Google Reviews','M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0M12 7a3 3 0 1 0 0 6 3 3 0 1 0 0-6','Reviews from your Google Business Profile locations.',"You'll need the Google account that manages your Business Profile.",'Connect with Google'],
+  ['salesforce','Salesforce','M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9','Support cases and public case comments from Salesforce Service Cloud.',"You'll need a Salesforce login that can see Cases.",'Connect Salesforce'],
+  ['hubspot','HubSpot','M12 2v5M12 7a3 3 0 1 0 0 6 3 3 0 1 0 0-6M5 18a2 2 0 1 0 0 4 2 2 0 1 0 0-4M19 18a2 2 0 1 0 0 4 2 2 0 1 0 0-4M10 12.5 6 18.5M14 12.5l4 6','Support tickets and NPS / CSAT / CES survey responses from HubSpot.',"You'll need a HubSpot login that can see tickets and feedback surveys.",'Connect HubSpot'],
+  ['csv','CSV upload','M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5','One-off bulk upload of reviews or feedback.',"You'll need a CSV or Excel file with a column of review text.",'Go to imports']
+];
+
+class Component extends DCLogic {
+  state = {
+    imports: [{ name: 'app-store-reviews-sep.csv', rows: 4212, when: 'Oct 2, 2026' }, { name: 'zendesk-export-q3.xlsx', rows: 1867, when: 'Sep 28, 2026' }],
+    up: null, dz: false,
+    fb: MENTIONS.map((m, i) => ({ id: i, text: m[0], s: m[1], source: m[2], author: m[3], when: m[4], status: STATUS_ORDER[i % 3], who: WHO[i] })),
+    fbQ: '', fbSent: 'All sentiment', fbStatus: 'All statuses', fbWho: 'Anyone', fbMode: null, fbDraft: '', fbDraftSource: 'Manual entry',
+    monitors: [
+      { id: 1, name: 'Brand mentions', query: '"SentimentOS" OR "Sentiment OS"', plats: ['Reddit', 'YouTube'], active: true, mentions: 128, last: '12 min ago' },
+      { id: 2, name: 'Refund complaints', query: '(refund OR chargeback) AND (late OR "no reply") NOT jobs', plats: ['Reddit'], active: true, mentions: 37, last: '12 min ago' },
+      { id: 3, name: 'Competitor watch', query: '"FeedbackHub" OR "ReviewPulse"', plats: ['Reddit', 'YouTube'], active: false, mentions: 0, last: 'Paused' }
+    ],
+    monForm: false, monName: '', monQuery: '', monPlat: { Reddit: true, YouTube: true },
+    connected: { reddit: '8 min ago', google: '1 h ago' },
+    invEmail: '', invRole: 'Member',
+    members: [
+      { name: 'Test Account', email: 'test@sentimentos.io', role: 'Owner', owner: true },
+      { name: 'Priya Shah', email: 'priya@sentimentos.io', role: 'Admin' },
+      { name: 'Daniel Kim', email: 'daniel@sentimentos.io', role: 'Member' }
+    ],
+    aRange: '30d', aSource: 'All sources', aPolarity: 'All polarities', aInterval: 'Daily', active: 'dashboard', range: null, q: '', product: 'All products', channel: 'All channels', source: 'All sources', sentiment: 'All sentiments', topic: 'All topics', hi: null, ai: 'closed' };
+  componentDidMount() { this._msg = e => { const s = e.data && e.data.sosScreen; if (s && PAGES.includes(s)) { this.setState({ active: s }); window.scrollTo(0, 0); } }; window.addEventListener('message', this._msg); try { const t = localStorage.getItem('sos-dash-theme'); if (t) this.setState({ theme: t }); } catch (e) {} }
+  componentWillUnmount() { window.removeEventListener('message', this._msg); clearTimeout(this.aiT); clearInterval(this.upT); }
+  startUpload(file) {
+    if (!file) return;
+    clearInterval(this.upT);
+    this.setState({ up: { name: file.name, pct: 0 }, dz: false });
+    this.upT = setInterval(() => {
+      const u = this.state.up; if (!u) return clearInterval(this.upT);
+      const pct = Math.min(100, u.pct + 8 + Math.random() * 14);
+      if (pct >= 100) {
+        clearInterval(this.upT);
+        const rows = Math.max(12, Math.round(file.size / 140)) || 240;
+        this.setState(s => ({ up: null, imports: [{ name: file.name, rows, when: 'Just now' }, ...s.imports] }));
+      } else this.setState({ up: { ...u, pct } });
+    }, 180);
+  }
+  pVals() {
+    const st = this.state, go = id => e => { e && e.preventDefault && e.preventDefault(); this.setState({ active: id }); };
+    const q = st.fbQ.trim().toLowerCase(), sf = POL[st.fbSent];
+    const fbRows = st.fb.filter(f => (!q || (f.text + f.author + f.source).toLowerCase().includes(q)) && (!sf || f.s === sf) && (st.fbStatus === 'All statuses' || f.status === st.fbStatus) && (st.fbWho === 'Anyone' || f.who === st.fbWho)).map(f => ({
+      ...f, sLabel: SENT[f.s][0], sColor: SENT[f.s][1], sBg: SENT[f.s][2], stColor: STATUS[f.status][0], stBg: STATUS[f.status][1],
+      whoInit: f.who === 'Unassigned' ? '–' : initials(f.who), whoBg: f.who === 'Unassigned' ? '#f1f3f7' : '#e8eeff', whoColor: f.who === 'Unassigned' ? '#8a92a3' : '#315CF8',
+      cycle: () => this.setState(s => ({ fb: s.fb.map(x => x.id === f.id ? { ...x, status: STATUS_ORDER[(STATUS_ORDER.indexOf(x.status) + 1) % 3] } : x) }))
+    }));
+    const fbF = [['fbSent', 'All sentiment', ['All sentiment', 'Positive', 'Neutral', 'Negative']], ['fbStatus', 'All statuses', ['All statuses', ...STATUS_ORDER]], ['fbWho', 'Anyone', ['Anyone', 'Test Account', 'Priya Shah', 'Daniel Kim', 'Unassigned']]];
+    const emailOk = /\S+@\S+\.\S+/.test(st.invEmail);
+    const alerts = st.alerts || ALERTS0, aTab = st.alertTab || 'Open', thr = st.thr || { neg: 40, vol: 50, min: 25 };
+    const alertRows = alerts.filter(a => aTab === 'All' || (aTab === 'Open') === a.open).map(a => ({
+      ...a, color: a.open ? SEV[a.sev][0] : '#8a92a3', tint: a.open ? SEV[a.sev][1] : '#f1f3f7',
+      icon: a.kind === 'neg' ? 'M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6' : 'M22 7l-8.5 8.5-5-5L2 17M16 7h6v6',
+      btn: a.open ? 'Resolve' : 'Reopen', btnBg: a.open ? '#315CF8' : '#f1f3f7', btnColor: a.open ? '#fff' : '#111925',
+      toggle: () => this.setState(s => ({ alerts: (s.alerts || ALERTS0).map(x => x.id === a.id ? { ...x, open: !x.open } : x) }))
+    }));
+    const cyc = st.billCycle || 'Monthly', yr = cyc === 'Yearly';
+    const aq = (st.actQ || '').trim().toLowerCase(), aType = st.actType || 'All activity', aOut = st.actOutcome || 'Any outcome';
+    const actRows = ACT.map((r, i) => ({ r, i })).filter(({ r }) => (!aq || (r[1] + r[2] + r[3]).toLowerCase().includes(aq)) && (!ACT_TYPES[aType] || r[6] === ACT_TYPES[aType]) && (aOut === 'Any outcome' || (aOut === 'Failed') === (r[7] === 'fail'))).map(({ r, i }) => {
+      const fail = r[7] === 'fail', open = fail && st.actOpen === i;
+      return { when: r[0], who: r[1], did: r[2], to: r[3], ip: r[4], device: r[5], fail, open, rowBg: fail ? '#fff7f7' : 'transparent', didColor: fail ? '#d23c41' : '#111925', didW: fail ? 600 : 500, cursor: fail ? 'pointer' : 'default', chev: open ? 'rotate(90deg)' : 'none', reason: 'Incorrect password', loc: 'Bengaluru, IN', method: 'Email + password', toggle: () => fail && this.setState({ actOpen: open ? null : i }) };
+    });
+    const selF = (k, def, options) => { const v = st[k] || def, on = v !== def; return { value: v, options, border: on ? '#c3d0ff' : '#e6eaf2', bg: on ? '#eef2ff' : '#fff', color: on ? '#315CF8' : '#111925', set: e => this.setState({ [k]: e.target.value }) }; };
+    return {
+      isAlerts: st.active === 'alerts', isBilling: st.active === 'billing', isActivity: st.active === 'activity',
+      goFeedback: go('feedback'),
+      thrOpen: !!st.thrOpen, toggleThresholds: () => this.setState(s => ({ thrOpen: !s.thrOpen })),
+      thresholds: [['neg', 'Negative sentiment spike', 10, 200, 5, '%', 'Open an alert when negative share rises this much'], ['vol', 'Mention volume spike', 10, 300, 5, '%', 'Open an alert when total mentions rise this much'], ['min', 'Minimum mentions', 5, 200, 5, '', 'Ignore spikes with fewer mentions than this']].map(([k, label, min, max, step, u, hint]) => ({ label, min, max, step, hint, value: thr[k], display: (k === 'min' ? '' : '+') + thr[k] + u, set: e => { const v = +e.target.value; this.setState(s => ({ thr: { ...(s.thr || thr), [k]: v } })); } })),
+      runLabel: st.detecting ? 'Running…' : 'Run detection',
+      runDetection: () => { if (this.state.detecting) return; this.setState({ detecting: true }); clearTimeout(this.detT); this.detT = setTimeout(() => this.setState(s => ({ detecting: false, alertTab: 'Open', alerts: [{ id: Date.now(), kind: 'vol', title: 'Mention volume spike · App performance', desc: 'More users than usual are mentioning app speed after today’s release.', metric: '+' + (thr.vol + 12) + '%', scope: 'App Store, Instagram', when: 'Just now', sev: 'Low', open: true }, ...(s.alerts || ALERTS0)] })), 1500); },
+      alertTabs: ['Open', 'Resolved', 'All'].map(t => ({ label: t, count: alerts.filter(a => t === 'All' || (t === 'Open') === a.open).length, bg: aTab === t ? '#fff' : 'transparent', color: aTab === t ? '#111925' : '#5b6372', go: () => this.setState({ alertTab: t }) })),
+      alertRows, noAlerts: alertRows.length === 0,
+      billCycles: ['Monthly', 'Yearly'].map(c => ({ label: c, save: c === 'Yearly', bg: cyc === c ? '#fff' : 'transparent', color: cyc === c ? '#111925' : '#5b6372', go: () => this.setState({ billCycle: c }) })),
+      plans: PLANS.map(p => ({ name: p.name, desc: p.desc, feats: p.f, current: !!p.current, pop: !!p.pop,
+        price: p.ent ? 'Custom' : '$' + fmt(yr ? p.a : p.m), per: p.ent ? '' : '/mo',
+        sub: p.ent ? 'From $1,199/mo, billed annually' : yr ? 'Billed annually · $' + fmt(p.a * 12) + '/yr' : 'Billed monthly',
+        border: p.pop ? '1.5px solid #315CF8' : '1px solid #eef0f4',
+        cta: p.current ? 'Current plan' : 'Contact sales',
+        btnBg: p.pop ? '#315CF8' : '#fff', btnColor: p.pop ? '#fff' : '#111925', btnBorder: p.pop ? '0' : '1px solid #e6eaf2' })),
+      actQ: st.actQ || '', setActQ: e => this.setState({ actQ: e.target.value }),
+      actFilters: [selF('actType', 'All activity', Object.keys(ACT_TYPES)), selF('actOutcome', 'Any outcome', ['Any outcome', 'Succeeded', 'Failed'])],
+      actRows, noAct: actRows.length === 0,
+      isImport: st.active === 'import', isFeedback: st.active === 'feedback', isListening: st.active === 'listening', isSources: st.active === 'sources', isTeam: st.active === 'team',
+      goAnalytics: go('analytics'), goImport: go('import'),
+      fileRef: this.fileRef || (this.fileRef = el => { this.fileEl = el; }),
+      pickFile: () => this.fileEl && this.fileEl.click(),
+      fileChosen: e => { this.startUpload(e.target.files[0]); e.target.value = ''; },
+      dzOver: e => { e.preventDefault(); if (!this.state.dz) this.setState({ dz: true }); },
+      dzLeave: () => this.setState({ dz: false }),
+      dzDrop: e => { e.preventDefault(); this.startUpload(e.dataTransfer.files[0]); },
+      dzBorder: st.dz ? '#315CF8' : '#c4cad6', dzBg: st.dz ? '#eef2ff' : '#fff',
+      uploading: !!st.up, upName: st.up ? st.up.name : '', upPct: st.up ? st.up.pct + '%' : '0%', upLabel: st.up ? (st.up.pct < 60 ? 'Uploading… ' : 'Analyzing sentiment… ') + Math.round(st.up.pct) + '%' : '',
+      imports: st.imports.map(i => ({ ...i, rows: fmt(i.rows), ext: (i.name.split('.').pop() || '').toUpperCase().slice(0, 4) })),
+      headerChips: ['text', 'content', 'message', 'review', 'comment', 'feedback', 'tweet', 'body', 'review_text', 'review_body', 'comment_text'],
+      fbCountLabel: fmt(st.fb.length) + ' items in this workspace',
+      fbQ: st.fbQ, setFbQ: e => this.setState({ fbQ: e.target.value }),
+      fbFilters: fbF.map(([k, def, options]) => { const on = st[k] !== def; return { value: st[k], options, border: on ? '#c3d0ff' : '#e6eaf2', bg: on ? '#eef2ff' : '#fff', color: on ? '#315CF8' : '#111925', set: e => this.setState({ [k]: e.target.value }) }; }),
+      fbRows, fbEmpty: fbRows.length === 0,
+      fbComposer: !!st.fbMode,
+      fbComposerTitle: st.fbMode === 'paste' ? 'Paste feedback' : 'Add feedback',
+      fbComposerHint: st.fbMode === 'paste' ? 'Paste several items — one per line' : 'What did the customer say?',
+      openAdd: () => this.setState({ fbMode: 'add', fbDraft: '' }), openPaste: () => this.setState({ fbMode: 'paste', fbDraft: '' }),
+      fbCancel: () => this.setState({ fbMode: null, fbDraft: '' }),
+      fbDraft: st.fbDraft, setFbDraft: e => this.setState({ fbDraft: e.target.value }),
+      fbDraftSource: st.fbDraftSource, setFbDraftSource: e => this.setState({ fbDraftSource: e.target.value }),
+      fbSourceOpts: ['Manual entry', 'Email', 'Support call', 'Sales call', 'Survey'],
+      fbSave: e => { e.preventDefault(); const lines = (st.fbMode === 'paste' ? st.fbDraft.split('\n') : [st.fbDraft]).map(l => l.trim()).filter(Boolean); if (!lines.length) return; const base = Date.now(); this.setState(s => ({ fbMode: null, fbDraft: '', fb: [...lines.map((t, k) => ({ id: base + k, text: t, s: guessSent(t), source: s.fbDraftSource, author: 'Test Account', when: 'Just now', status: 'Open', who: 'Unassigned' })), ...s.fb] })); },
+      openMon: () => this.setState({ monForm: true, monName: '', monQuery: '' }), monCancel: () => this.setState({ monForm: false }),
+      monForm: st.monForm, monName: st.monName, monQuery: st.monQuery,
+      setMonName: e => this.setState({ monName: e.target.value }), setMonQuery: e => this.setState({ monQuery: e.target.value }),
+      monPlats: ['Reddit', 'YouTube'].map(p => { const on = st.monPlat[p]; return { label: p, border: on ? '#c3d0ff' : '#e6eaf2', bg: on ? '#eef2ff' : '#fff', color: on ? '#315CF8' : '#5b6372', toggle: () => this.setState(s => ({ monPlat: { ...s.monPlat, [p]: !s.monPlat[p] } })) }; }),
+      monSave: e => { e.preventDefault(); const plats = Object.keys(st.monPlat).filter(k => st.monPlat[k]); if (!plats.length) return; this.setState(s => ({ monForm: false, monitors: [{ id: Date.now(), name: s.monName, query: s.monQuery, plats, active: true, mentions: 0, last: 'First run in < 1 h' }, ...s.monitors] })); },
+      monitors: st.monitors.map(m => ({ ...m, mentions: fmt(m.mentions), status: m.active ? 'Active · ' + m.last : 'Paused', trackBg: m.active ? '#315CF8' : '#d6dbe6', knobPos: m.active ? 'flex-end' : 'flex-start', toggle: () => this.setState(s => ({ monitors: s.monitors.map(x => x.id === m.id ? { ...x, active: !x.active, last: !x.active ? 'just now' : x.last } : x) })) })),
+      noMonitors: st.monitors.length === 0,
+      sourceCards: SRC_CARDS.map(([id, name, d, desc, need, btn]) => { const on = !!st.connected[id], csv = id === 'csv'; return {
+        name, d, desc, need, on, sandbox: id === 'salesforce' && !on,
+        btn: csv ? btn : on ? 'Disconnect' : btn,
+        btnBg: csv || on ? '#fff' : '#315CF8', btnColor: csv || on ? '#111925' : '#fff', btnBorder: csv || on ? '1px solid #e6eaf2' : '0',
+        act: csv ? go('import') : () => this.setState(s => { const c = { ...s.connected }; if (c[id]) delete c[id]; else c[id] = 'just now'; return { connected: c }; })
+      }; }),
+      connectedList: SRC_CARDS.filter(c => st.connected[c[0]]).map(([id, name, d]) => ({ name, d, last: st.connected[id], disconnect: () => this.setState(s => { const c = { ...s.connected }; delete c[id]; return { connected: c }; }) })),
+      hasConnected: Object.keys(st.connected).length > 0,
+      invEmail: st.invEmail, setInvEmail: e => this.setState({ invEmail: e.target.value }),
+      invRole: st.invRole, setInvRole: e => this.setState({ invRole: e.target.value }),
+      invDisabled: !emailOk, invBg: emailOk ? '#315CF8' : '#a9b9f7', invCursor: emailOk ? 'pointer' : 'not-allowed',
+      invite: e => { e.preventDefault(); if (!emailOk) return; this.setState(s => ({ invEmail: '', members: [...s.members, { name: s.invEmail.split('@')[0], email: s.invEmail, role: s.invRole, pending: true }] })); },
+      memberCount: st.members.length,
+      members: st.members.map((m, i) => ({ ...m, init: initials(m.name), pending: !!m.pending, owner: !!m.owner, editable: !m.owner, avBg: m.owner ? '#315CF8' : m.pending ? '#f1f3f7' : '#e8eeff', avColor: m.owner ? '#fff' : m.pending ? '#8a92a3' : '#315CF8',
+        setRole: e => { const v = e.target.value; this.setState(s => ({ members: s.members.map((x, j) => j === i ? { ...x, role: v } : x) })); },
+        remove: () => this.setState(s => ({ members: s.members.filter((_, j) => j !== i) })) }))
+    };
+  }
+  rng(seed) { let s = seed >>> 0 || 1; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  data() {
+    const st = this.state, range = st.range || this.props.defaultRange || '30d';
+    const n = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 }[range];
+    const key = [range, st.product, st.channel, st.source, st.topic].join('|');
+    let h = 7; for (const c of key) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+    const r = this.rng(h);
+    const nf = [st.product, st.channel, st.source, st.topic].filter(v => !v.startsWith('All')).length;
+    const scale = Math.pow(.42, nf);
+    const B = n <= 30 ? n : n === 90 ? 45 : 52, step = n / B, spikeAt = Math.floor(B * .7);
+    const s = st.sentiment;
+    const series = Array.from({ length: B }, (_, i) => {
+      const base = 140 * step * scale * (.85 + .3 * r()) * (1 + .12 * Math.sin(i / 2.5)) * (1 + i / B * .25);
+      let pos = base * (.5 + .1 * r()), neu = base * (.27 + .04 * r()), neg = base * (.17 + .06 * r()) * (i === spikeAt ? 2.1 : i === spikeAt + 1 ? 1.5 : 1);
+      if (s === 'Positive') { neu = 0; neg = 0; } if (s === 'Neutral') { pos = 0; neg = 0; } if (s === 'Negative') { pos = 0; neu = 0; }
+      const d = new Date(END.getTime() - (B - 1 - i) * step * 86400000);
+      return { pos: Math.round(pos), neu: Math.round(neu), neg: Math.round(neg), d };
+    });
+    const sum = k => series.reduce((a, b) => a + b[k], 0);
+    const pos = sum('pos'), neu = sum('neu'), neg = sum('neg'), total = pos + neu + neg;
+    const deltas = [r() * 22 - 4, r() * 18 - 2, r() * 10 - 5, r() * 20 - 8];
+    return { range, n, B, series, pos, neu, neg, total, deltas, spikeAt, r };
+  }
+  aVals() {
+    const st = this.state, n = { '7d': 7, '30d': 30, '90d': 90 }[st.aRange];
+    const weekly = st.aInterval === 'Weekly', B = weekly ? Math.ceil(n / 7) : n, step = n / B;
+    let h = 11; for (const c of [st.aRange, st.aSource, st.aInterval].join('|')) h = (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0;
+    const r = this.rng(h), scale = st.aSource.startsWith('All') ? 1 : .2, pf = POL[st.aPolarity];
+    const bars = Array.from({ length: B }, (_, i) => {
+      const base = 140 * step * scale * (.8 + .4 * r());
+      const v = { pos: Math.round(base * (.5 + .1 * r())), neu: Math.round(base * (.27 + .05 * r())), neg: Math.round(base * (.17 + .07 * r())) };
+      if (pf) for (const k of ['pos', 'neu', 'neg']) if (k !== pf) v[k] = 0;
+      v.d = new Date(END.getTime() - (B - 1 - i) * step * 86400000); return v;
+    });
+    const tot = b => b.pos + b.neu + b.neg;
+    const sum = k => bars.reduce((a, b) => a + b[k], 0);
+    const pos = sum('pos'), neu = sum('neu'), neg = sum('neg'), total = pos + neu + neg;
+    const max = Math.max(1, ...bars.map(tot)), mag = Math.pow(10, Math.floor(Math.log10(max))), yMax = Math.ceil(max / mag * 1.1) * mag;
+    const pct = v => total ? (v / total * 100).toFixed(1) + '%' : '0%';
+    const xn = Math.min(6, B), xIdx = Array.from({ length: xn }, (_, k) => Math.round(k * (B - 1) / Math.max(1, xn - 1)));
+    const start = new Date(END.getTime() - n * 86400000);
+    const mentions = MENTIONS.filter(m => (st.aSource.startsWith('All') || m[2] === st.aSource) && (!pf || m[1] === pf)).map(([text, s, source, author, when]) => ({ text, source, author, when, sLabel: SENT[s][0], sColor: SENT[s][1], sBg: SENT[s][2] }));
+    const net = total ? (pos - neg) / total : 0;
+    return {
+      aRangeLabel: fd(start) + ' – ' + fd(END) + ', ' + END.getFullYear(),
+      aRanges: ['7d', '30d', '90d'].map(k => ({ label: k, bg: st.aRange === k ? '#fff' : 'transparent', color: st.aRange === k ? '#111925' : '#5b6372', go: () => this.setState({ aRange: k }) })),
+      aFilters: A_FILTERS.map(([k, def, options]) => { const on = st[k] !== def; return { value: st[k], options, border: on ? '#c3d0ff' : '#e6eaf2', bg: on ? '#eef2ff' : '#fff', color: on ? '#315CF8' : '#111925', set: e => this.setState({ [k]: e.target.value }) }; }),
+      aAnyFilter: A_FILTERS.some(([k, d]) => st[k] !== d),
+      aReset: () => this.setState(Object.fromEntries(A_FILTERS.map(([k, d]) => [k, d]))),
+      aMatch: fmt(total) + ' results',
+      aKpis: [
+        { label: 'Total', value: fmt(total), sub: 'mentions in range', dot: '#315CF8' },
+        { label: 'Positive', value: fmt(pos), sub: pct(pos) + ' of total', dot: '#2fbf71' },
+        { label: 'Neutral', value: fmt(neu), sub: pct(neu) + ' of total', dot: '#a7b4d6' },
+        { label: 'Negative', value: fmt(neg), sub: pct(neg) + ' of total', dot: '#e5484d' },
+        { label: 'Avg confidence', value: total ? (86 + r() * 8).toFixed(1) + '%' : '—', sub: 'model certainty', dot: '#8fb0ff' }
+      ],
+      aBucketLabel: (weekly ? 'Weekly' : 'Daily') + ' mentions by polarity',
+      aBars: bars.map(b => ({ h: (tot(b) / yMax * 100) + '%', pos: String(b.pos), neu: String(b.neu), neg: String(b.neg), tip: `${fd(b.d)} · ${fmt(b.pos)} positive · ${fmt(b.neu)} neutral · ${fmt(b.neg)} negative` })),
+      aBarGap: B > 45 ? '1px' : B > 20 ? '3px' : '8px',
+      aYTicks: [4, 3, 2, 1, 0].map(k => fmt(yMax * k / 4)),
+      aXTicks: xIdx.map(i => fd(bars[i].d)),
+      aMix: [['Positive', pos, '#2fbf71'], ['Neutral', neu, '#a7b4d6'], ['Negative', neg, '#e5484d']].map(([label, v, color]) => ({ label, color, flex: String(v), count: fmt(v), pct: pct(v) })),
+      aNet: (net >= 0 ? '+' : '') + net.toFixed(2),
+      aEmotions: EMOTIONS.map(([name, sh, color]) => ({ name, color, w: (sh / EMOTIONS[0][1] * 100) + '%', pct: total ? (sh * 100).toFixed(0) + '%' : '0%' })),
+      aMentions: mentions, aNoMentions: mentions.length === 0, aMentionCount: fmt(Math.round(total))
+    };
+  }
+  renderVals() {
+    const st = this.state, D = this.data(), { series, total, B } = D;
+    const start = new Date(END.getTime() - D.n * 86400000);
+    const max = Math.max(1, ...series.flatMap(p => [p.pos, p.neu, p.neg]));
+    const mag = Math.pow(10, Math.floor(Math.log10(max))), yMax = Math.ceil(max / mag * 1.1) * mag;
+    const W = 640, H = 240, X = i => B === 1 ? 0 : i / (B - 1) * W, Y = v => H - v / yMax * H;
+    const line = k => series.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[k]).toFixed(1)).join(' ');
+    const spark = arr => { const m = Math.max(1, ...arr), mn = Math.min(...arr); return arr.map((v, i) => (i ? 'L' : 'M') + (i / (arr.length - 1) * 96).toFixed(1) + ' ' + (30 - (v - mn) / Math.max(1, m - mn) * 26).toFixed(1)).join(' '); };
+    const pct = v => total ? (v / total * 100).toFixed(1) + '%' : '0%';
+    const dl = (v, goodUp) => { const good = goodUp ? v >= 0 : v <= 0; return { delta: (v >= 0 ? '+' : '') + v.toFixed(1) + '%', dColor: good ? '#1f9d5c' : '#d23c41', dBg: good ? '#e7f7ee' : '#fdecec' }; };
+    const kpis = [
+      { label: 'Total feedback', value: fmt(total), sub: 'across ' + (st.source.startsWith('All') ? '6 sources' : st.source), dot: '#315CF8', spark: spark(series.map(p => p.pos + p.neu + p.neg)), ...dl(D.deltas[0], true) },
+      { label: 'Positive', value: fmt(D.pos), sub: pct(D.pos) + ' of total', dot: '#2fbf71', spark: spark(series.map(p => p.pos)), ...dl(D.deltas[1], true) },
+      { label: 'Neutral', value: fmt(D.neu), sub: pct(D.neu) + ' of total', dot: '#a7b4d6', spark: spark(series.map(p => p.neu)), ...dl(D.deltas[2], true) },
+      { label: 'Negative', value: fmt(D.neg), sub: pct(D.neg) + ' of total', dot: '#e5484d', spark: spark(series.map(p => p.neg)), ...dl(D.deltas[3], false) }
+    ];
+    const C = 2 * Math.PI * 56; let acc = 0;
+    const donut = [['Positive', D.pos, '#2fbf71'], ['Neutral', D.neu, '#a7b4d6'], ['Negative', D.neg, '#e5484d']].map(([label, v, color]) => {
+      const len = total ? v / total * C : 0, gap = len > 3 ? 2 : 0;
+      const o = { label, color, pct: pct(v), dash: Math.max(0, len - gap) + ' ' + C, offset: -acc };
+      acc += len; return o;
+    });
+    const avg = total ? (D.pos - D.neg) / total : 0;
+    const tMax = TOPICS[0][1];
+    const topics = TOPICS.filter(t => st.topic.startsWith('All') || t[0] === st.topic).map(([name, sh, [p, u, n]]) => ({ name, count: fmt(total * sh * (st.topic.startsWith('All') ? 1 : 1 / sh)), w: (st.topic.startsWith('All') ? sh / tMax * 100 : 100) + '%', p, u, n }));
+    const cMax = CHANNELS[0][2];
+    const channels = CHANNELS.map(([abbr, name, sh, sc]) => ({ abbr, name, count: fmt(total * sh), w: (sh / cMax * 100) + '%', score: (sc >= 0 ? '+' : '') + sc.toFixed(2), sColor: sc >= 0 ? '#1f9d5c' : '#d23c41' }));
+    const q = st.q.trim().toLowerCase();
+    const recent = RECENT.filter(f => !q || (f[3] + f[2] + f[1]).toLowerCase().includes(q)).map(([abbr, source, topic, text, s, time]) => ({ abbr, source, topic, text, time, sLabel: SENT[s][0], sColor: SENT[s][1], sBg: SENT[s][2] }));
+    const xIdx = Array.from({ length: Math.min(6, B) }, (_, k) => Math.round(k * (B - 1) / Math.max(1, Math.min(6, B) - 1)));
+    const hi = st.hi != null && st.hi < B ? st.hi : null;
+    const hp = hi != null ? series[hi] : null;
+    const hover = hp ? { left: (X(hi) / W * 100) + '%', shift: X(hi) / W > .6 ? 'translateX(calc(-100% - 10px))' : 'translateX(10px)', date: fd(hp.d), pos: fmt(hp.pos), neu: fmt(hp.neu), neg: fmt(hp.neg) } : null;
+    const anyFilter = FILTERS.some(([k, def]) => st[k] !== def);
+    const topTopic = TOPICS[0][0], spikeD = fd(series[Math.min(D.spikeAt, B - 1)].d);
+    const RL = { '7d': 'Last 7 days', '30d': 'Last 30 days', '90d': 'Last 90 days', '1y': 'Last 12 months' };
+    const activeLabel = ({ profile: 'Profile settings', help: 'Help', settings: 'Settings' })[st.active] || (NAV.flatMap(g => g.items).find(i => i[0] === st.active)?.[1] || '');
+    return {
+      ...this.aVals(), ...this.pVals(),
+      theme: st.theme || 'light', themeLabel: st.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+      themeIcon: st.theme === 'dark' ? 'M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M3 12h2M19 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8' : 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+      toggleTheme: () => this.setState(s => { const t = s.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('sos-dash-theme', t); } catch (e) {} return { theme: t }; }),
+      profileOpen: !!st.profileOpen, toggleProfile: () => this.setState(s => ({ profileOpen: !s.profileOpen })), closeProfile: () => this.setState({ profileOpen: false }),
+      profileItems: [['profile','Profile settings','M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1'],['settings','Workspace settings',ICONS.settings],['billing','Billing',ICONS.billing],['help','Help & support',ICONS.help]].map(([id,label,d]) => ({ label, d, go: e => { e.preventDefault(); this.setState({ active: id, profileOpen: false }); } })),
+      isDash: st.active === 'dashboard', isAnalytics: st.active === 'analytics', isOther: !PAGES.includes(st.active), activeLabel,
+      bottomNav: [['help','Help','helpq'],['settings','Settings','settings']].map(([id, label, ic]) => { const on = st.active === id; return { label, d: ICONS[ic], fw: on ? 600 : 500, color: on ? '#315CF8' : '#5b6372', bg: on ? '#eef2ff' : 'transparent', go: e => { e.preventDefault(); this.setState({ active: id }); } }; }),
+      navGroups: NAV.map(g => ({ title: g.title, items: g.items.map(([id, label, badge]) => { const on = st.active === id; return { label, d: ICONS[id], badge: badge || false, fw: on ? 600 : 500, color: on ? '#315CF8' : '#5b6372', bg: on ? '#eef2ff' : 'transparent', go: e => { e.preventDefault(); this.setState({ active: id }); } }; }) })),
+      q: st.q, setQ: e => this.setState({ q: e.target.value }),
+      rangeLabel: fd(start) + (start.getFullYear() !== END.getFullYear() ? ', ' + start.getFullYear() : '') + ' – ' + fd(END) + ', ' + END.getFullYear(),
+      rangeShort: RL[D.range],
+      bucketLabel: B === D.n ? 'Daily volume by sentiment' : (D.n === 90 ? '2-day' : 'Weekly') + ' volume by sentiment',
+      ranges: ['7d', '30d', '90d', '1y'].map(k => ({ label: k, bg: D.range === k ? '#fff' : 'transparent', color: D.range === k ? '#111925' : '#5b6372', go: () => this.setState({ range: k, hi: null }) })),
+      filters: FILTERS.map(([k, def, options]) => { const on = st[k] !== def; return { value: st[k], options, border: on ? '#c3d0ff' : '#e6eaf2', bg: on ? '#eef2ff' : '#fff', color: on ? '#315CF8' : '#111925', set: e => this.setState({ [k]: e.target.value }) }; }),
+      anyFilter, resetFilters: () => this.setState(Object.fromEntries(FILTERS.map(([k, d]) => [k, d]))),
+      matchLabel: fmt(total) + ' items match',
+      kpis, donut, avgScore: (avg >= 0 ? '+' : '') + avg.toFixed(2),
+      posPath: line('pos'), neuPath: line('neu'), negPath: line('neg'),
+      posArea: line('pos') + ` L${W} ${H} L0 ${H} Z`,
+      yTicks: [4, 3, 2, 1, 0].map(k => fmt(yMax * k / 4)),
+      xTicks: xIdx.map(i => fd(series[i].d)),
+      hover,
+      onChartMove: e => { const rc = e.currentTarget.getBoundingClientRect(); const i = Math.round((e.clientX - rc.left) / rc.width * (B - 1)); const c = Math.max(0, Math.min(B - 1, i)); if (c !== this.state.hi) this.setState({ hi: c }); },
+      onChartLeave: () => this.setState({ hi: null }),
+      topics, channels, recent, noRecent: recent.length === 0,
+      showRecent: this.props.showRecent ?? true,
+      aiOpen: st.ai !== 'closed', aiLoading: st.ai === 'loading', aiReady: st.ai === 'ready',
+      aiPoints: [
+        `Volume is ${D.deltas[0] >= 0 ? 'up' : 'down'} ${Math.abs(D.deltas[0]).toFixed(1)}% vs the previous period, with ${pct(D.pos)} of ${fmt(total)} items positive.`,
+        `${topTopic} is the most-discussed topic and carries the highest share of negative mentions — mostly late orders and missing tracking updates.`,
+        `Negative sentiment spiked around ${spikeD}, driven by Zendesk tickets and X. Worth reviewing with Support.`
+      ],
+      genAI: () => { clearTimeout(this.aiT); this.setState({ ai: 'loading' }); this.aiT = setTimeout(() => this.setState({ ai: 'ready' }), 1400); },
+      closeAI: () => { clearTimeout(this.aiT); this.setState({ ai: 'closed' }); }
+    };
+  }
+}
+</script>
+
+
+</body></html>

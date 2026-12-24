@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html><head><script>window.__resources = {"https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js": "assets/js/react-18.3.1.production.min.js", "https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js": "assets/js/react-dom-18.3.1.production.min.js", "packed-file:support.js": "assets/js/dc-runtime.js"};</script>
+<meta charset="utf-8">
+<title>Analytics — SentimentOS</title>
+<meta name="description" content="Sentiment analysis, event detection, topic analysis, smart search and AI insights reports.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-01.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-02.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-03.woff2") format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-04.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-05.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-06.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-07.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-08.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-09.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-10.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-11.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-12.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/font-13.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+html,body{overflow-x:clip}@media (max-width:480px){header > div{padding-left:20px !important;padding-right:20px !important;gap:16px !important}header a[href="book-a-demo.html"]{padding:8px 14px !important;font-size:13px !important}header a[href="index.html"] span{font-size:18px !important}}
+[data-hl]{height:1px;background:#e6e9ef;position:relative;z-index:3}
+@media (min-width:1024px){
+[data-frame] > :not(header):not([data-full]):not(#resources){width:min(1200px,calc(100% - 48px)) !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important}
+[data-frame] > :not(header):not([data-full]):not(#resources):not([data-hl]){border-left:1px solid #e6e9ef;border-right:1px solid #e6e9ef}
+header > div[style*="max-width:1280px"]{max-width:1248px !important;padding-left:24px !important;padding-right:24px !important}
+}
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-size:16px;color:#111925;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#315CF8;text-decoration:none}
+a:hover{color:#2449d6}
+@media (max-width:1040px){[data-nav="center"]{display:none !important}}
+@keyframes menuFade{from{opacity:0}to{opacity:1}}
+@keyframes feedIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<div data-frame="1" style="min-height:100vh;background:#fff">
+
+<header sc-camel-on-mouse-leave="{{ closeMenu }}" style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #eef0f4">
+  <div style="max-width:1280px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;gap:32px;position:relative">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#111925">
+      <div style="position:relative;width:34px;height:34px">
+        <div style="position:absolute;left:5px;top:14px;width:24px;height:24px;transform:scaleY(.55) rotate(45deg);background:#1b2f8f;border-radius:4px"></div>
+        <div style="position:absolute;left:5px;top:8px;width:24px;height:24px;transform:scaleY(.55) rotate(45deg);background:#315CF8;border-radius:4px"></div>
+        <div style="position:absolute;left:5px;top:2px;width:24px;height:24px;transform:scaleY(.55) rotate(45deg);background:#8fb0ff;border-radius:4px"></div>
+      </div>
+      <span style="font-weight:700;font-size:20px;letter-spacing:-.02em">Sentiment<span style="color:#315CF8">OS</span></span>
+    </a>
+    <div style="flex:1"></div>
+    <nav data-nav="center" style="position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:16px;font-family:Inter,sans-serif;font-size:14px;font-weight:500;white-space:nowrap">
+      <a href="#platform" sc-camel-on-mouse-enter="{{ openplatform }}" sc-camel-on-focus="{{ openplatform }}" style="color: #111925; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 8px; background: {{ platformBg }}; font-size: 14px">Features <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:{{ platformRot }}"><path d="m6 9 6 6 6-6"></path></svg></a>
+      <a href="#usecases" sc-camel-on-mouse-enter="{{ openusecases }}" sc-camel-on-focus="{{ openusecases }}" style="color:#111925;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:{{ usecasesBg }}">Use Cases <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:{{ usecasesRot }}"><path d="m6 9 6 6 6-6"></path></svg></a>
+      <a href="pricing.html" title="Plans, features, and what's included." sc-camel-on-mouse-enter="{{ closeMenu }}" style="color:#111925;padding:8px 12px;border-radius:8px" style-hover="background:#f1f3f7">Pricing</a>
+      <a href="#resources" sc-camel-on-mouse-enter="{{ openresources }}" sc-camel-on-focus="{{ openresources }}" style="color:#111925;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;background:{{ resourcesBg }}">Resources <svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform .2s;transform:{{ resourcesRot }}"><path d="m6 9 6 6 6-6"></path></svg></a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:28px">
+      <a href="sign-in.html" style="color: #111925; font-family: Inter,sans-serif; font-weight: 600; font-size: 14px; background-image: linear-gradient(#111925,#111925); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px; padding-bottom: 2px; transition: background-size .35s cubic-bezier(.65,0,.35,1)" style-hover="background-size:100% 1px;color:#111925">Sign In</a>
+      <a href="book-a-demo.html" style="background:#315CF8;color:#fff;padding:10px 18px;border-radius:999px;font-family:Inter,sans-serif;font-size:14px;font-weight:500" style-hover="background:#2449d6">Book a Demo</a>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;top:100%;left:0;right:0;background:#FFFFFF;border-top:1px solid #eef0f4;border-bottom:1px solid #eef0f4;animation:feedIn .18s ease;overflow:hidden;height:{{ menuH }};transition:height .28s cubic-bezier(.4,0,.2,1)">
+      <div ref="{{ menuRef }}">
+      <sc-if value="{{ isplatform }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:menuFade .22s ease">
+          <div style="max-width:1280px;margin:0 auto;padding:40px 32px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px">
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">OVERVIEW</div><a href="index.html#platform" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">How It Works</span><span style="font-size:14px;color:#5b6372">From feedback collection to actionable insights.</span></a><a href="analytics.html" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Feedback Intelligence</span><span style="font-size:14px;color:#5b6372">Understand customer feedback in one place.</span></a><a href="index.html#inbox" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Unified Inbox</span><span style="font-size:14px;color:#5b6372">Manage customer conversations from multiple sources.</span></a></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">ANALYTICS</div><a sc-camel-on-click="{{ closeMenu }}" href="#sentiment-analysis" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Sentiment Analysis</span><span style="font-size:14px;color:#5b6372">Understand positive, negative, and neutral customer sentiment.</span></a><a sc-camel-on-click="{{ closeMenu }}" href="#event-detection" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Event Detection</span><span style="font-size:14px;color:#5b6372">Detect emerging complaints and significant changes in customer feedback.</span></a><a sc-camel-on-click="{{ closeMenu }}" href="#insights-reports" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Insights &amp; Reports</span><span style="font-size:14px;color:#5b6372">Uncover patterns and actionable findings across customer feedback.</span></a><a sc-camel-on-click="{{ closeMenu }}" href="#topic-analysis" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Topic Analysis</span><span style="font-size:14px;color:#5b6372">Identify recurring themes and understand what customers discuss most.</span></a><a sc-camel-on-click="{{ closeMenu }}" href="#smart-search" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Smart Context Search</span><span style="font-size:14px;color:#5b6372">Find relevant feedback using context, not just keywords.</span></a></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">DATA</div><a href="index.html#integrations" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Integrations</span><span style="font-size:14px;color:#5b6372">Connect social media, review platforms, and marketplaces.</span></a><a href="index.html#integrations" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Data Sources</span><span style="font-size:14px;color:#5b6372">Explore the channels feeding customer feedback into SentimentOS.</span></a><a href="index.html#integrations" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">SSO &amp; Connectors</span><span style="font-size:14px;color:#5b6372">Access all your connected platforms through a single sign-on.</span></a></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isusecases }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:menuFade .22s ease">
+          <div style="max-width:1280px;margin:0 auto;padding:40px 32px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px">
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">CUSTOMER INTELLIGENCE</div><a href="analytics.html#sentiment-analysis" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Customer Feedback</span><span style="font-size:14px;color:#5b6372">Understand what customers are saying</span></a><a href="analytics.html#event-detection" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Reputation Management</span><span style="font-size:14px;color:#5b6372">Monitor sentiment and emerging issues</span></a><a href="analytics.html#topic-analysis" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Market Research</span><span style="font-size:14px;color:#5b6372">Discover trends and customer needs</span></a></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">BUSINESS TEAMS</div><a href="analytics.html#topic-analysis" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Product Intelligence</span><span style="font-size:14px;color:#5b6372">Identify product issues and opportunities</span></a><a href="analytics.html#event-detection" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Customer Experience</span><span style="font-size:14px;color:#5b6372">Detect and prioritize customer complaints</span></a><a href="analytics.html#insights-reports" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Marketing Intelligence</span><span style="font-size:14px;color:#5b6372">Understand customer perception and sentiment</span></a></div>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isresources }}" hint-placeholder-val="{{ false }}">
+        <div style="animation:menuFade .22s ease">
+          <div style="max-width:1280px;margin:0 auto;padding:40px 32px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px">
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">LEARN</div><a href="resources.html#docs" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Documentation</span><span style="font-size:14px;color:#5b6372">Learn how SentimentOS works</span></a><a href="resources.html#help" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Help Center</span><span style="font-size:14px;color:#5b6372">Get help using the platform</span></a><a href="resources.html#blog" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Blog</span><span style="font-size:14px;color:#5b6372">Insights, updates, and industry trends</span></a></div>
+            <div style="display:flex;flex-direction:column;gap:8px"><div style="font-size:14px;font-weight:600;letter-spacing:.08em;color:#5b6372;margin-bottom:10px">COMPANY</div><a href="about.html" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">About SentimentOS</span><span style="font-size:14px;color:#5b6372">Our product and mission</span></a><a href="book-a-demo.html" style="display:flex;flex-direction:column;gap:4px;padding:12px 14px;margin:0 -14px;border-radius:10px;color:#111925" style-hover="background:#f5f7fb"><span style="font-size:14px;font-weight:500;color:#111925">Contact</span><span style="font-size:14px;color:#5b6372">Get in touch with our team</span></a></div>
+          </div>
+        </div>
+      </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</header>
+
+<section data-screen-label="Analytics hero" style="max-width:1280px;margin:0 auto;padding:clamp(96px,14vh,140px) clamp(20px,3.4vw,40px) 56px;display:flex;flex-direction:column;align-items:center;text-align:center">
+  
+  <h1 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(36px,calc(5vw - 2px),56px);line-height:1.1;letter-spacing:-.03em;font-weight:500;max-width:880px;text-wrap:balance">Turn every piece of feedback into a clear signal</h1>
+  <p style="margin:18px 0 0;font-size:18px;line-height:1.5;color:#111925;max-width:640px;text-wrap:pretty">Five analytics engines work together on every review, mention, ticket and survey response, from measuring how customers feel to telling you what changed, why, and where to look next.</p>
+  
+</section>
+
+<div data-hl="1" aria-hidden="true"></div>
+<section id="sentiment-analysis" data-screen-label="01 Sentiment Analysis" style="scroll-margin-top:80px;">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,80px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:64px;align-items:center">
+    <div>
+      
+      <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">Know how customers feel, down to the sentence</h2>
+      <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#5b6372;max-width:560px;text-wrap:pretty">Every piece of feedback is scored as positive, negative or neutral, and then broken down by aspect. A single review that loves the display but hates the battery is counted correctly for both, so overall scores reflect what customers actually mean.</p>
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Aspect-level scoring</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Sentiment is attached to the product, feature or service it refers to.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Mixed and nuanced language</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Sarcasm, emoji, negation and mixed opinions are handled, not averaged away.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">40+ languages</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Including code-mixed text like Hinglish, reported in one consistent view.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Net sentiment over time</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Track one score by channel, region, product line or segment.</span></div>
+      </div>
+    </div>
+    <div style="background:#f3f4f7;border-radius:16px;padding:clamp(20px,4vw,40px)">
+      <div style="background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:13px;color:#5b6372">Google Play review · 2m ago</span><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff4e0;color:#9a6410">Mixed</span></div>
+        <p style="margin:0;font-size:16px;line-height:1.5"><span style="background:#e6f7ee;color:#1d7a4b;padding:2px 4px;border-radius:4px">The display is stunning</span> and setup took two minutes, but <span style="background:#fdecec;color:#b23a3a;padding:2px 4px;border-radius:4px">the battery barely lasts a day</span>.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;background:#e6f7ee;color:#1d7a4b">Display · Positive</span><span style="font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;background:#e6f7ee;color:#1d7a4b">Setup · Positive</span><span style="font-size:12px;font-weight:500;padding:5px 10px;border-radius:8px;background:#fdecec;color:#b23a3a">Battery · Negative</span></div>
+      </div>
+      <div style="margin-top:16px;background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:14px;font-weight:600">Sentiment split · 30 days</span><span style="font-family:Manrope,sans-serif;font-size:24px;font-weight:600">+42</span></div>
+        <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px"><div style="flex:62;background:#2fa36b"></div><div style="flex:24;background:#c9cfdb"></div><div style="flex:14;background:#d64545"></div></div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#5b6372"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#2fa36b"></span>Positive 62%</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#c9cfdb"></span>Neutral 24%</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#d64545"></span>Negative 14%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-hl="1" aria-hidden="true"></div>
+<section id="event-detection" data-screen-label="02 Event Detection" style="scroll-margin-top:80px;background:#fff">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,80px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:64px;align-items:center">
+    <div style="background:#f3f4f7;border-radius:16px;padding:clamp(20px,4vw,40px)">
+      <div style="background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:15px;font-weight:600">Negative spike · Delivery</span><span style="font-size:13px;color:#5b6372">Google Play, X · detected 14 min ago</span></div>
+          <span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fdecec;color:#b23a3a">+142%</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:120px">
+          <div style="flex:1;height:22%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:28%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:20%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:26%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:24%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:30%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:27%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:34%;background:#dfe4ee;border-radius:4px"></div><div style="flex:1;height:58%;background:#f0a3a3;border-radius:4px"></div><div style="flex:1;height:100%;background:#d64545;border-radius:4px"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#8a92a3"><span>Baseline: ~40 / day</span><span>Today: 97</span></div>
+        <div style="padding-top:16px;border-top:1px solid #e6e9ef;font-size:14px;line-height:1.55;color:#4a5263">Driven by “late order” and “no tracking update”. Concentrated in Pune and Bengaluru.</div>
+      </div>
+    </div>
+    <div>
+      
+      <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">Catch what’s changing before it becomes a crisis</h2>
+      <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#5b6372;max-width:560px;text-wrap:pretty">SentimentOS learns the normal rhythm of your feedback for each topic and channel, then flags meaningful departures from it. A new complaint, a sudden drop in sentiment or a viral thread surfaces in minutes, with the evidence attached.</p>
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Anomaly detection</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Baselines adapt to seasonality, so a busy Monday isn’t a false alarm.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Emerging issues</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Brand-new complaints are spotted even before they have a name.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Severity and reach</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Alerts are ranked by volume, velocity and audience size.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Routed alerts</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Send to Slack, email or Teams, to the team that owns the topic.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-hl="1" aria-hidden="true"></div>
+<section id="insights-reports" data-screen-label="03 Insights &amp; Reports" style="scroll-margin-top:80px;">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,80px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:64px;align-items:center">
+    <div>
+      
+      <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">Findings your teams can act on, not just charts</h2>
+      <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#5b6372;max-width:560px;text-wrap:pretty">AI reads across thousands of conversations and writes up what matters: the patterns, the likely causes and how big each one is. Build reports for any audience and send them on a schedule, with every finding linked back to real customer quotes.</p>
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">AI-written summaries</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Plain-language findings with the size of the impact and the evidence.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Driver analysis</span><span style="font-size:14px;line-height:1.55;color:#5b6372">See which topics push net sentiment up or down the most.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Role-based dashboards</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Views for leadership, product, marketing, CX and operations.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Scheduled exports</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Weekly or monthly PDF, CSV and shareable links.</span></div>
+      </div>
+    </div>
+    <div style="background:#f3f4f7;border-radius:16px;padding:clamp(20px,4vw,40px)">
+      <div style="background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:15px;font-weight:600">Weekly CX report</span><span style="font-size:12px;color:#5b6372">Every Monday · PDF</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+          <div style="padding:14px;border-radius:12px;background:#f3f4f7;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5b6372">Net sentiment</span><span style="font-family:Manrope,sans-serif;font-size:20px;font-weight:600">+42</span><span style="font-size:12px;color:#1d7a4b">▲ 6</span></div>
+          <div style="padding:14px;border-radius:12px;background:#f3f4f7;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5b6372">Mentions</span><span style="font-family:Manrope,sans-serif;font-size:20px;font-weight:600">12.4k</span><span style="font-size:12px;color:#1d7a4b">▲ 14%</span></div>
+          <div style="padding:14px;border-radius:12px;background:#f3f4f7;display:flex;flex-direction:column;gap:4px"><span style="font-size:12px;color:#5b6372">CSAT</span><span style="font-family:Manrope,sans-serif;font-size:20px;font-weight:600">4.6</span><span style="font-size:12px;color:#1d7a4b">▲ 0.2</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font-size:12px;font-weight:600;letter-spacing:.06em;color:#5b6372">KEY FINDINGS</span>
+          <div style="display:flex;gap:12px;font-size:14px;line-height:1.5"><span style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#d64545"></span>Delivery delays drive 31% of negative feedback, up from 18%.</div>
+          <div style="display:flex;gap:12px;font-size:14px;line-height:1.5"><span style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#2fa36b"></span>The new setup flow is praised in 214 reviews this month.</div>
+          <div style="display:flex;gap:12px;font-size:14px;line-height:1.5"><span style="flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#315CF8"></span>Offline mode is the top feature request, with 412 mentions.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-hl="1" aria-hidden="true"></div>
+<section id="topic-analysis" data-screen-label="04 Topic Analysis" style="scroll-margin-top:80px;background:#fff">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,80px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:64px;align-items:center">
+    <div style="background:#f3f4f7;border-radius:16px;padding:clamp(20px,4vw,40px)">
+      <div style="background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:4px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:.06em;color:#5b6372;padding-bottom:12px"><span>TOPIC</span><span>MENTIONS · SENTIMENT</span></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e6e9ef"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Battery life</span><span style="font-size:12px;color:#8a92a3">drain · charging · overheating</span></div><span style="font-size:14px;text-align:right">1,840</span><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px"><div style="flex:20;background:#2fa36b"></div><div style="flex:18;background:#c9cfdb"></div><div style="flex:62;background:#d64545"></div></div></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e6e9ef"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Delivery</span><span style="font-size:12px;color:#8a92a3">delays · tracking · couriers</span></div><span style="font-size:14px;text-align:right">1,260</span><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px"><div style="flex:30;background:#2fa36b"></div><div style="flex:22;background:#c9cfdb"></div><div style="flex:48;background:#d64545"></div></div></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e6e9ef"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Display</span><span style="font-size:12px;color:#8a92a3">brightness · colour · size</span></div><span style="font-size:14px;text-align:right">960</span><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px"><div style="flex:78;background:#2fa36b"></div><div style="flex:14;background:#c9cfdb"></div><div style="flex:8;background:#d64545"></div></div></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e6e9ef"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500">Setup</span><span style="font-size:12px;color:#8a92a3">pairing · onboarding · manual</span></div><span style="font-size:14px;text-align:right">720</span><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px"><div style="flex:64;background:#2fa36b"></div><div style="flex:20;background:#c9cfdb"></div><div style="flex:16;background:#d64545"></div></div></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 120px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid #e6e9ef"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center">Offline mode <span style="font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#2a45c7">New</span></span><span style="font-size:12px;color:#8a92a3">feature request</span></div><span style="font-size:14px;text-align:right">412</span><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;gap:2px"><div style="flex:40;background:#2fa36b"></div><div style="flex:52;background:#c9cfdb"></div><div style="flex:8;background:#d64545"></div></div></div>
+      </div>
+    </div>
+    <div>
+      
+      <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">See what customers talk about most, and how they feel about it</h2>
+      <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#5b6372;max-width:560px;text-wrap:pretty">Feedback is grouped into themes automatically, without anyone setting up keyword rules first. Topics are organised into a hierarchy that matches your business, and each one shows volume, sentiment and trend, so you know which conversations deserve attention.</p>
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Automatic discovery</span><span style="font-size:14px;line-height:1.55;color:#5b6372">New themes are found and named as customers start discussing them.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Your own taxonomy</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Merge, rename or nest topics; the model learns from your edits.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Sentiment per topic</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Separate volume from tone to find loud problems and quiet wins.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Cross-channel view</span><span style="font-size:14px;line-height:1.55;color:#5b6372">One topic, every source: reviews, social, tickets and surveys.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-hl="1" aria-hidden="true"></div>
+<section id="smart-search" data-screen-label="05 Smart Context Search" style="scroll-margin-top:80px;">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,80px) clamp(20px,3.4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:64px;align-items:center">
+    <div>
+      
+      <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">Search by meaning, not just matching words</h2>
+      <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#5b6372;max-width:560px;text-wrap:pretty">Ask a question the way you’d ask a colleague. SentimentOS understands intent, so a search for frustration about refunds also finds “still waiting for my money back”, even though the word “refund” never appears.</p>
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px">
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Natural-language queries</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Type a question; no Boolean operators or exact phrases needed.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Synonyms and slang</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Matches paraphrases, misspellings and language switching.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Combine with filters</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Narrow by source, sentiment, topic, date or urgency.</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid #e6e9ef"><span style="font-size:15px;font-weight:600">Saved searches</span><span style="font-size:14px;line-height:1.55;color:#5b6372">Turn any query into a tracked topic or alert.</span></div>
+      </div>
+    </div>
+    <div style="background:#f3f4f7;border-radius:16px;padding:clamp(20px,4vw,40px)">
+      <div style="background:#fff;border:1px solid #e6e9ef;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px;height:48px;padding:0 16px;border:1px solid #5b7cff;border-radius:12px">
+          <svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="#5b6372" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="font-size:15px">customers frustrated about refunds</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#8a92a3"><span>286 results · ranked by relevance</span><span>Negative · 30 days</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:#f3f4f7"><span style="font-size:12px;color:#5b6372">X · @marcus_l</span><span style="font-size:14px;line-height:1.5">“It’s been 10 days and I’m <span style="background:#eef2ff;color:#2a45c7;padding:1px 3px;border-radius:4px">still waiting for my money back</span>.”</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:#f3f4f7"><span style="font-size:12px;color:#5b6372">Support ticket · #4821</span><span style="font-size:14px;line-height:1.5">“Returned the charger weeks ago, <span style="background:#eef2ff;color:#2a45c7;padding:1px 3px;border-radius:4px">nothing credited to my card</span> yet.”</span></div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;background:#f3f4f7"><span style="font-size:12px;color:#5b6372">Reddit · r/gadgets</span><span style="font-size:14px;line-height:1.5">“<span style="background:#eef2ff;color:#2a45c7;padding:1px 3px;border-radius:4px">Paisa wapas kab aayega?</span> Third email this week.”</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div data-hl="1" aria-hidden="true"></div>
+<section data-full="1" data-screen-label="CTA" style="position:relative;overflow:hidden;background:#0f1630;color:#fff;padding:clamp(56px,6vw,80px) clamp(20px,3.4vw,40px)">
+  <div style="position:absolute;left:-10%;top:-30%;width:620px;height:620px;border-radius:50%;background:#315CF8;opacity:.55;filter:blur(120px)"></div>
+  <div style="position:absolute;right:-10%;bottom:-40%;width:560px;height:560px;border-radius:50%;background:#6b4fe0;opacity:.45;filter:blur(120px)"></div>
+  <div style="position:relative;max-width:820px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center">
+    <h2 style="margin:0;font-family:Manrope,sans-serif;font-size:clamp(26px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em;font-weight:500;text-wrap:balance">See all five on your own feedback</h2>
+    <p style="margin:14px 0 0;font-size:16px;line-height:1.5;color:#eef1ff;max-width:520px;text-wrap:pretty">We’ll run SentimentOS on a sample of your reviews, mentions and tickets in a 30-minute walkthrough.</p>
+    <div style="margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="book-a-demo.html" style="background:#fff;color:#111925;padding:12px 22px;border-radius:999px;font-size:15px;font-weight:500" style-hover="background:#e6ebff;color:#111925">Book a Demo</a>
+      <a href="pricing.html" style="color:#fff;padding:11px 22px;font-size:15px;font-weight:500;border-radius:999px;border:1px solid rgba(255,255,255,.45)" style-hover="background:rgba(255,255,255,.12);color:#fff">View pricing</a>
+    </div>
+  </div>
+</section>
+
+<footer id="resources" style="background:#f8f9fc">
+  <div style="max-width:1280px;margin:0 auto;padding:80px 32px 0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:48px 40px">
+      <div style="display:flex;flex-direction:column;gap:48px"><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Overview</div><div style="display:flex;flex-direction:column;gap:14px"><a href="index.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">How It Works</a><a href="index.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Feedback Intelligence</a><a href="index.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Unified Inbox</a></div></div><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Data</div><div style="display:flex;flex-direction:column;gap:14px"><a href="index.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Integrations</a><a href="index.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Data Sources</a><a href="index.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">SSO &amp; Connectors</a></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:48px"><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Analytics</div><div style="display:flex;flex-direction:column;gap:14px"><a href="#sentiment-analysis" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Sentiment Analysis</a><a href="#event-detection" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Event Detection</a><a href="#insights-reports" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Insights &amp; Reports</a><a href="#topic-analysis" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Topic Analysis</a><a href="#smart-search" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Smart Context Search</a></div></div><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Pricing</div><div style="display:flex;flex-direction:column;gap:14px"><a href="pricing.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Plans &amp; Pricing</a></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:48px"><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Customer Intelligence</div><div style="display:flex;flex-direction:column;gap:14px"><a href="analytics.html#sentiment-analysis" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Customer Feedback</a><a href="analytics.html#event-detection" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Reputation Management</a><a href="analytics.html#topic-analysis" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Market Research</a></div></div><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Business Teams</div><div style="display:flex;flex-direction:column;gap:14px"><a href="analytics.html#topic-analysis" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Product Intelligence</a><a href="analytics.html#event-detection" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Customer Experience</a><a href="analytics.html#insights-reports" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Marketing Intelligence</a></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:48px"><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Learn</div><div style="display:flex;flex-direction:column;gap:14px"><a href="resources.html#docs" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Documentation</a><a href="resources.html#help" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Help Center</a><a href="resources.html#blog" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Blog</a></div></div><div style="display:flex;flex-direction:column;gap:20px"><div style="font-size:13px;font-weight:600;letter-spacing:.06em;color:#5b6372;text-transform:uppercase">Company</div><div style="display:flex;flex-direction:column;gap:14px"><a href="about.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">About SentimentOS</a><a href="book-a-demo.html" style="font-size:14px;font-weight:500;color:#111925;background-image:linear-gradient(#111925,#111925);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;padding-bottom:2px;transition:background-size .35s cubic-bezier(.65,0,.35,1);align-self:flex-start" style-hover="background-size:100% 1px">Contact</a></div></div></div>
+    </div>
+    <div style="margin-top:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px 40px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#111925">
+          <div style="position:relative;width:30px;height:30px"><div style="position:absolute;left:4px;top:12px;width:22px;height:22px;transform:scaleY(.55) rotate(45deg);background:#1b2f8f;border-radius:4px"></div><div style="position:absolute;left:4px;top:7px;width:22px;height:22px;transform:scaleY(.55) rotate(45deg);background:#315CF8;border-radius:4px"></div><div style="position:absolute;left:4px;top:2px;width:22px;height:22px;transform:scaleY(.55) rotate(45deg);background:#8fb0ff;border-radius:4px"></div></div>
+          <span style="font-weight:700;font-size:18px;letter-spacing:-.02em">Sentiment<span style="color:#315CF8">OS</span></span>
+        </a>
+        <p style="margin:0;font-size:14px;line-height:1.55;color:#5b6372;max-width:280px">AI-powered feedback intelligence for every channel, in any language.</p>
+      </div>
+      
+    </div>
+    <div style="margin-top:56px;height:1px;background:#dfe3ea"></div>
+    <div style="padding:32px 0 56px;display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:20px 40px;flex-wrap:wrap;font-size:14px;color:#111925">
+        <span style="font-size: 12px">© 2026 SentimentOS. All rights reserved.</span>
+        <div style="display:flex;gap:28px;flex-wrap:wrap"><a href="terms.html" style="color: #111925; font-size: 12px" style-hover="color:#315CF8">Terms and conditions</a><a href="privacy.html#cookies" style="color: #111925; font-size: 12px" style-hover="color:#315CF8">Cookies</a><a href="privacy.html" style="color: #111925; font-size: 12px" style-hover="color:#315CF8">Privacy Policy</a><a href="terms.html" style="color: #111925; font-size: 12px" style-hover="color:#315CF8">Legal</a></div>
+      </div>
+      <div style="display:flex;gap:22px;align-items:center">
+        <a href="https://x.com" target="_blank" rel="noopener" aria-label="SentimentOS on X" style="color:#111925;display:flex" style-hover="color:#315CF8"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.3l-4.9-6.4L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5Z"></path></svg></a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="SentimentOS on LinkedIn" style="color:#111925;display:flex" style-hover="color:#315CF8"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3c.4-.8 1.4-1.5 2.9-1.5 3.1 0 3.6 2 3.6 4.6V19Z"></path></svg></a>
+        <a href="https://www.youtube.com" target="_blank" rel="noopener" aria-label="SentimentOS on YouTube" style="color:#111925;display:flex" style-hover="color:#315CF8"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15V9l5.8 3-5.8 3Z"></path></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = { menu: null, menuH: null };
+  syncMenuH(){ const el=this.menuEl; if(!this.state.menu){ if(this.state.menuH) this.setState({menuH:null}); return; } if(el){ const v=el.offsetHeight; if(v && v!==this.state.menuH) this.setState({menuH:v}); } }
+  componentDidUpdate(){ this.syncMenuH(); }
+  renderVals() {
+    const m = this.state.menu, mv = {};
+    ['platform','usecases','resources'].forEach(k=>{ mv['is'+k]=m===k; mv[k+'Bg']=m===k?'#f1f3f7':'transparent'; mv[k+'Rot']=m===k?'rotate(180deg)':'none'; mv['open'+k]=()=>this.setState({menu:k}); });
+    return { ...mv, closeMenu: ()=>this.setState({menu:null}), menuOpen: !!m, menuH: this.state.menuH ? this.state.menuH+'px' : 'auto', menuRef: this.menuRef || (this.menuRef = el => { this.menuEl = el; this.syncMenuH(); }) };
+  }
+}
+</script>
+
+
+</body></html>
